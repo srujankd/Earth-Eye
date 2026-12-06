@@ -1,0 +1,29 @@
+# Earth Eye - Python 3.11+
+# LLM + agent
+langchain>=1.0,<2
+langchain-core>=1.0,<2
+langchain-google-genai>=4.0,<5
+langgraph>=1.0,<2
+google-genai>=1.30
+# RAG
+chromadb>=1.0,<2
+beautifulsoup4>=4.12
+pypdf>=4.0
+requests>=2.31
+# Satellite + geospatial
+pystac-client>=0.8
+planetary-computer>=1.0
+odc-stac>=0.4
+rasterio>=1.4
+geopandas>=1.0
+shapely>=2.0
+xarray>=2024.1
+numpy>=1.26
+pandas>=2.2
+matplotlib>=3.8
+# App
+streamlit>=1.50
+pydantic>=2.7
+python-dotenv>=1.0
+# Tests
+pytest>=8.0
