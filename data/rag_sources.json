@@ -1,0 +1,19 @@
+{
+  "description": "Public documents for the Earth Eye knowledge base. `python -m backend.rag.ingest` downloads each page's main text into data/rag_docs/ and indexes it in Chroma. Any .txt/.md/.pdf you add to data/rag_docs/ by hand is indexed too.",
+  "sources": [
+    {"id": "epa_what_are_heat_islands", "publisher": "U.S. EPA", "title": "What Are Heat Islands?", "url": "https://www.epa.gov/heatislands/what-are-heat-islands"},
+    {"id": "epa_heat_island_trends", "publisher": "U.S. EPA", "title": "Heat Island Trends", "url": "https://www.epa.gov/heatislands/heat-island-trends"},
+    {"id": "epa_measuring_heat_islands", "publisher": "U.S. EPA", "title": "Measuring Heat Islands", "url": "https://www.epa.gov/heatislands/measuring-heat-islands"},
+    {"id": "epa_trees_vegetation", "publisher": "U.S. EPA", "title": "Using Trees and Vegetation to Reduce Heat Islands", "url": "https://www.epa.gov/heatislands/using-trees-and-vegetation-reduce-heat-islands"},
+    {"id": "epa_cool_roofs", "publisher": "U.S. EPA", "title": "Using Cool Roofs to Reduce Heat Islands", "url": "https://www.epa.gov/heatislands/using-cool-roofs-reduce-heat-islands"},
+    {"id": "epa_green_roofs", "publisher": "U.S. EPA", "title": "Using Green Roofs to Reduce Heat Islands", "url": "https://www.epa.gov/heatislands/using-green-roofs-reduce-heat-islands"},
+    {"id": "epa_cool_pavements", "publisher": "U.S. EPA", "title": "Using Cool Pavements to Reduce Heat Islands", "url": "https://www.epa.gov/heatislands/using-cool-pavements-reduce-heat-islands"},
+    {"id": "epa_adapting_to_heat", "publisher": "U.S. EPA", "title": "Adapting to Heat", "url": "https://www.epa.gov/heatislands/adapting-heat"},
+    {"id": "cdc_heat_risk_factors", "publisher": "U.S. CDC", "title": "People at Increased Risk for Heat-Related Illness", "url": "https://www.cdc.gov/heat-health/risk-factors/index.html"},
+    {"id": "nws_heat_safety", "publisher": "NOAA National Weather Service", "title": "Heat Safety Tips and Resources", "url": "https://www.weather.gov/safety/heat"},
+    {"id": "nws_heat_illness", "publisher": "NOAA National Weather Service", "title": "Heat Cramps, Exhaustion, Stroke", "url": "https://www.weather.gov/safety/heat-illness"},
+    {"id": "usgs_landsat_c2_surface_temperature", "publisher": "U.S. Geological Survey", "title": "Landsat Collection 2 Surface Temperature", "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature"},
+    {"id": "phl_extreme_heat_guide_resources", "publisher": "City of Philadelphia", "title": "Extreme heat guide: resources", "url": "https://www.phila.gov/guides/extreme-heat-guide/resources/"},
+    {"id": "phl_heat_health_emergency", "publisher": "City of Philadelphia", "title": "Heat health emergency", "url": "https://www.phila.gov/services/safety-emergency-preparedness/extreme-weather/heat-health-emergency/"}
+  ]
+}

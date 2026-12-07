@@ -1,0 +1,77 @@
+TITLE: Using Green Roofs to Reduce Heat Islands
+PUBLISHER: U.S. EPA
+URL: https://www.epa.gov/heatislands/using-green-roofs-reduce-heat-islands
+
+## Using Green Roofs to Reduce Heat Islands
+- Guide to Reducing Heat Islands
+- Related Heat Island Webcasts
+- Related Links on Green Roofs
+- Estimating the Environmental Effects of Green Roofs: A Case Study in Kansas City, MO
+- Soak up the Rain: Green Roofs
+On this page:
+- Types of Green Roofs
+- Green Roofs vs. Cool Roofs
+- Co-Benefits of Green Roofs
+- Costs of Installing and Maintaining Green Roofs
+- More Information
+Green roofs have been proven to help reduce heat islands. This page provides a brief overview of the role of green roofs in mitigating the heat island effect , including green roof types, other environmental and social benefits, and cost-benefit considerations.
+A green roof, or rooftop garden, is a vegetative layer grown on a rooftop. Green roofs provide shade, remove heat from the air, and reduce temperatures of the roof surface and surrounding air. Using green roofs in cities or other built environments with limited vegetation can moderate the heat island effect, particularly during the day. The surface temperature of green roofs can be 56°F lower than those of conventional roofs; and can reduce nearby air temperatures by up to 20°F. 1 , 2 In addition, green roofs can reduce the cooling load by 70 percent and lower indoor air temperature by 27°F in buildings compared to conventional roofs. 3 On a yard-by-yard basis, green roofs achieve an annual energy savings of $0.15-$0.57 for cooling and $0.18 for heating. 4 These temperature reduction and energy efficiency benefits are a key contributor to the growing popularity of green roofs in the United States. In 2019, the North American green roof industry is estimated to have grown by 5 to 15 percent since 2013, continuing industry’s growth trend over the past decade. That year, a sample of industry stakeholders reported 763 green roof projects totaling more than 3.1 million square feet in 40 U.S. states and three Canadian provinces. 5
+
+## Types of Green Roofs
+Green roofs can be installed on a wide range of buildings, from industrial facilities to private residences. There are two types of green roofs: extensive and intensive.
+Extensive Green Roofs
+Intensive Green Roofs
+Tend to be simpler, with hardy plants and a growing medium depth of two to four inches Require the least amount of added structural support since they are lightweight Need little maintenance once established
+- Tend to be simpler, with hardy plants and a growing medium depth of two to four inches
+- Require the least amount of added structural support since they are lightweight
+- Need little maintenance once established
+Tend to be more complex, such as a fully accessible park complete with trees Resemble conventional gardens or parks Require more structural support since they are heavier Require a higher initial investment Require more intensive maintenance
+- Tend to be more complex, such as a fully accessible park complete with trees
+- Resemble conventional gardens or parks
+- Require more structural support since they are heavier
+- Require a higher initial investment
+- Require more intensive maintenance
+Both types of green roofs consist of the same basic layering components with a number of barriers to prevent water or root damage to the structure, a drainage layer to aid in water drainage, as well as a growing medium and vegetative layer. The Common Green Roof Layers figure (below) represents the most common design of a green roof, although not all the layers shown are found on every green roof.
+
+## Green Roofs vs. Cool Roofs
+Cool roofs present another option to reduce the heat island effect. Cool roofs are made of highly reflective and emissive materials that remain cooler than traditional materials during peak temperatures. While green roofs often have initially higher costs than cool roofs, green roofs typically have a longer expected life. 6 Both cool and green roofs provide benefits of lower surface and air temperatures, and decreased energy demand. However, green roofs offer added benefits such as reducing and filtering stormwater runoff; absorbing pollutants and carbon dioxide; providing natural habitat; and in the case of intensive green roofs, serving as recreational green space. Cool roofs are best suited for projects with limited budgets and a primary focus on energy savings, while green roofs are preferred when lifecycle costs, public benefits, and broader environmental impacts are of interest. Both options are important strategies for mitigating heat island effects.
+
+## Green Roofs Photo Gallery
+Previous Slide
+Next slide
+
+## Co-Benefits of Green Roofs
+Green roofs and other heat island mitigation strategies offer a number of co-benefits (see figure below). Benefits specific to green roofs include:
+- Reduced air pollution and greenhouse gas emissions: By lowering air-conditioning demand, green roofs can decrease the associated air pollution and greenhouse gas (GHG) emissions from conventional power sources. Vegetation can also remove pollutants and GHGs from the air through dry deposition and carbon sequestration and storage, respectively.
+- Reduced energy use: Green roofs remove heat from the air through the process of evapotranspiration , and also act as insulators for buildings, reducing the energy needed to provide cooling and heating.
+- Improved human health and comfort: Green roofs, by reducing heat transfer through the building roof, can improve indoor comfort, and lower the incidence of heat stress associated with heat waves.
+- Improved quality of life: Green roofs provide aesthetic value and habitat for plant and animal species. They improve human interaction with nature by introducing green space into the built environment. Such connections to nature have been shown to benefit human physical and mental health and productivity, and reduce blood pressure and hospital stays. 7
+- Enhanced stormwater management and water quality: Green roofs can reduce and slow stormwater runoff in the urban environment, and filter pollutants from rainfall. Extensive and intensive green roofs can reduce runoff by 60 to 100 percent, respectively. Although, the actual stormwater management potential of green roofs is dependent on rainfall patterns. A green roof’s ability to capture runoff is greater in smaller rainfall events. 8
+
+## Estimating the Environmental Effects of Green Roofs
+The EPA-published case study, Estimating the Environmental Effects of Green Roofs , demonstrates the environmental and health benefits of green roofs for Kansas City, Missouri. The case study lays out a replicable analytical framework using free quantitative tools created by EPA and others that state and local decision-makers and practitioners can use to assess the multiple benefits of green roofs. The study found that the over 700,000 ft 2 total coverage of green roofs in Kansas City installed between 1999-2020 would result in avoided emissions of 384 pounds of nitrogen oxide, 734 pounds of sulfur dioxide, and 269 tons of carbon dioxide in 2020. These emissions reductions equate to monetized health benefits of $35,500–$80,500.
+
+## Costs of Installing and Maintaining Green Roofs
+The estimated costs of installing and maintaining a green roof vary by the type of green roof. For example, a simple extensive roof without public access could be as little as one-tenth to one-third of the cost to construct an intensive green roof intended for public access. 9 While the initial costs of green roofs can be higher than those of conventional materials, building owners can help offset some of the differences in these costs through reduced energy costs and stormwater management fees, and potentially by the longer lifespan of green roofs compared with conventional roofing materials. Typical maintenance includes fertilization, irrigation, weed control, and replanting when necessary. Intensive green roofs might require maintenance exceeding that required for extensive roofs to maintain their aesthetic and public access uses.
+While green roofs are more expensive than conventional roofs, they provide relative benefits over a 50 year-lifecycle (e.g., reduced energy use, surrounding temperature, noise pollution, stormwater runoff). 10
+
+## More Information
+More details on this topic are available in Chapter 3 of EPA’s Reducing Urban Heat Islands: Compendium of Strategies , which covers the following topics:
+- How green roofs help to reduce heat islands
+- Green roof types
+- The benefits and costs of green roofs
+- Other factors to consider in using green roofs
+- Green roof initiatives
+- Tools and resources to further explore this technology
+1 BaryŁA, A. K., A.Z. Bus, A.A. Karczmarczyk, and J. Witkowska-Dobrev. 2019. Surface temperature analysis of conventional roof and different use forms of the green roof . Scientific Review: Engineering & Environmental Sciences 28(4):632-640.
+2 Barriuso, F. U., and B. Urbano. 2021. Green Roofs and Walls Design Intended to Mitigate Climate Change in Urban Areas across All Continents . Sustainability 13(4):2245.
+3 Mihalakakou, G., M. Souliotis, M. Papadaki, P. Menounous, P Dimopoulos, D. Kolokotsa, J.A. Paravantis, A. Tsangrassoulis, G. Panaras, E. Giannakopoulos, and S. Papaefthimiou. 2023. Green roofs as a nature-based solution for improving urban sustainability: Progress and perspectives . Renewable and Sustainable Energy Reviews 180: 113306.
+4 O’Hara, A.C., A.C. Miller, H. Spinks, and A. Seifert. 2022. The Sustainable Prescription: Benefits of Green Roof Implementation for Urban Hospitals . Frontiers in Sustainable Cities 4: 798012.
+5 Green Roofs for Healthy Cities. 2019. 2019 Annual Green Roof Industry Survey.”
+6 City of Los Angeles, Environmental Affairs Department. 2006. “ Green Roofs—Cooling Los Angeles (A Resource Guide) (pdf) (1,991 KB).” Los Angeles, CA.
+7 Beatley, T. and P. Newman. 2013. “ Biophilic cities are sustainable, resilient cities .” Sustainability 5(8):3328–3345.
+8 Liu, H. K., F. Kong, H. Yin, A. Middel, X. Zheng, J. Huang, H. Xu, D. Wang, and Z. Wen. 2021. Impacts of green roofs on water, temperature, and air quality: A bibliometric review. Building and Environment 196:107794.
+9 Sproul, J., M.P. Wan, B.H. Mandel, and A.H. Rosenfeld. 2014. “ Economic comparison of white, green, and black flat roofs in the United States. ” Energy and Buildings 71:20–27.
+10 Manso, M., I. Teotonio, C.M. Silva, and C.O. Cruz. 2021. Green roof and green wall benefits and costs: A review of the quantitative evidence. Renewable and Sustainable Energy Reviews 135:110111
+
+## Heat Islands

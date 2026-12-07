@@ -1,0 +1,37 @@
+TITLE: Using Cool Pavements to Reduce Heat Islands
+PUBLISHER: U.S. EPA
+URL: https://www.epa.gov/heatislands/using-cool-pavements-reduce-heat-islands
+
+## Using Cool Pavements to Reduce Heat Islands
+Cool pavements include a range of established and emerging technologies that communities are exploring as part of their heat island reduction efforts. The term currently refers to paving materials that reflect more solar energy, enhance water evaporation, or have been otherwise modified to remain cooler than conventional pavements.
+As countries become more urbanized, increases in paved surfaces may worsen heat islands. While rates of urbanization vary, countries with the highest rates of urbanization increased 1.3 percent between 2015 and 2020. 1 , 2 Pavements can transfer heat to the air above them and stormwater as it runs off the pavement into local waterways. A pilot study in Arizona found that conventional paving materials such as asphalt can reach surface temperatures up to 152°F at mid-day, while the surface temperature of cool pavements remained 10 to 16°F cooler. 3
+Cool pavements can be created with existing paving technologies (such as asphalt and concrete) as well as newer approaches such as the use of coatings or grass paving. Cool pavement technologies are not as advanced as other heat island mitigation strategies, and there is no official standard or labeling program to designate cool paving materials. To help address the growing demand for guidance on pavement choices, the Transportation Research Board has formed a subcommittee on Paving Materials and the Urban Climate . The subcommittee's scope includes modeling, design practices, testing, standards development, and planning and policy considerations.
+
+## Benefits and Costs
+In addition to reducing heat islands, the benefits of cool pavements include:
+- Reduced stormwater runoff and improved water quality: Permeable pavements can allow stormwater to soak into the pavement and soil, reducing runoff and filtering pollutants. Both permeable and non-permeable cool pavements can also help lower the temperature of runoff, resulting in less thermal shock to aquatic life in the waterways into which stormwater drains.
+- Enhanced safety: Permeable roadway pavements can improve safety by reducing water spray from moving vehicles and increasing traction through better water drainage.
+- Better nighttime visibility: Reflective pavements can enhance visibility at night, potentially reducing lighting requirements and saving both money and energy.
+- Improved local comfort : Cool pavements in parking lots or other areas where people congregate or children play can provide a more comfortable environment.
+Comparing the costs of cool pavements with those of conventional paving materials is difficult. The cost of any pavement application varies by region, the contractor, the time of year, materials chosen, accessibility of the site, local availability of materials, underlying soils, size of the project, expected traffic, and the desired life of the pavement.
+Communities that want to use cool pavements as part of a heat island mitigation program may find it hard to estimate the net costs or benefits based on temperature reduction alone. The greatest overall value may result when multiple benefits, such as improved stormwater management and water quality, are factored into the evaluation of a paving approach.
+
+## For More Information
+More details are available in the Cool Pavements chapter of EPA’s Guide to Reducing Heat Islands, which covers the following topics:
+- How cool pavements work
+- Potential cool pavement types
+- Benefits and costs of cool pavements
+- Cool pavements initiatives
+- Resources for more information
+
+## References
+1. Mahtta, R., M., Fragkias, B., Güneralp, A., Mahendra, M., Reba, E.A., Wentz, and K.C., Seto. 2022. Urban land expansion: the role of population and economic growth for 300+ cities. Urban Sustainability 2(5).
+2. United Nations. 2019. World Urbanization Prospects 2018: Highlights (pdf) (4.7 MB). Department of Economic and Social Affairs, Population Division. ST/ESA/SER.A/421.
+3. Middel, A., D. Hondula, D. Sailor, F. Schneider, B. Campbell, J. Vanos, K. Kaloush, J. Medina, and J. Cordova Ortiz. 2021. Cool Pavement Pilot Program: Joint Study between the City of Phoenix and Arizona State University (pdf) (4.7 MB). Urban Climate Research Center Arizona State University.
+
+## Cool Pavements Resources
+- Guide to Reducing Heat Islands
+- What Communities are Doing
+- Related Links on Cool Pavements
+
+## Heat Islands

@@ -1,0 +1,110 @@
+TITLE: Landsat Collection 2 Surface Temperature
+PUBLISHER: U.S. Geological Survey
+URL: https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature
+
+## Landsat Collection 2 Surface Temperature
+Landsat surface temperature measures the Earth’s surface temperature in Kelvin and is an important geophysical parameter in global energy balance studies and hydrologic modeling. Surface temperature data are also useful for monitoring crop and vegetation health, and extreme heat events such as natural disasters (e.g., volcanic eruptions, wildfires), and urban heat island effects.
+Return to the Landsat Surface Temperature Overview
+Return to Landsat Science Products Overview
+
+## Landsat Level-2 Surface Temperature Data Citation Information
+There are no restrictions on the use of Landsat products. Please cite the appropriate Landsat Level-2 datasets in the following manner:
+Earth Resources Observation and Science (EROS) Center. (2020). Landsat 8-9 Operational Land Imager / Thermal Infrared Sensor Level-2, Collection 2 [dataset]. U.S. Geological Survey. https://doi.org/10.5066/P9OGBGM6 .
+Earth Resources Observation and Science (EROS) Center. (2020). Landsat 7 Enhanced Thematic Mapper Plus Level-2, Collection 2 [dataset]. U.S. Geological Survey. https://doi.org/10.5066/P9C7I13B .
+Earth Resources Observation and Science (EROS) Center. (2020). Landsat 4-5 Thematic Mapper Level-2, Collection 2 [dataset]. U.S. Geological Survey. https://doi.org/10.5066/P9IAXOVV .
+
+## Landsat Level-2 Surface Temperature
+Landsat 4-9 Surface Temperature products are generated from Landsat Collection 2 Level-1 thermal infrared bands, Top of Atmosphere (TOA) reflectance, TOA Brightness Temperature, Advanced Spaceborne Thermal Emission and Reflection Radiometer (ASTER) Global Emissivity Database (GED) data, ASTER Normalized Difference Vegetation Index (NDVI) data, and atmospheric profiles of geopotential height, specific humidity, and air temperature extracted from the following inputs:
+- January 1, 2024 to present: Goddard Earth Observing System (GEOS) for Instrument Teams (IT)
+- January 1, 2000 to December 31, 2023: Forward Processing for Instrument Teams (FP-IT)
+- August 22, 1982 to December 31, 1999: Modern Era Retrospective analysis for Research and Applications, Version 2 (MERRA-2)
+Landsat Collection 2 science products are internationally-recognized as Committee on Earth Observation Satellites (CEOS) Analysis Ready Data (ARD). This certification recognizes satellite data that have been processed to a minimum set of requirements and organized into a structure that allows for immediate analysis with minimum user effort and interoperability both through time and with other datasets. Image used with permission by CEOS.
+
+## Scaling Factor
+To properly interpret Landsat Collection 2 Surface Temperature (ST) data, users must apply a scaling factor to convert digital numbers (DN) to temperature values in Kelvin. For Landsat Collection 2 Level-2 Surface Temperature products, the following equation is used:
+ST = (DN * 0.00341802) + 149.0
+For detailed guidance on applying these scaling factors to Landsat Level-2 science products, please refer to the USGS FAQ page: How do I use a scale factor with Landsat Level-2 science products?
+Please note: the fill values and scaling factors in Landsat Collection 2 Level-2 products differ from those in Collection 1.
+
+## Product Availability
+Global scene-based surface temperature data are available globally for the following instruments:
+- Landsat 9 Operational Land Imager 2 (OLI-2): February 2022 to present
+- Landsat 8 Operational Land Imager (OLI): April 2013 to present
+- Landsat 7 Enhanced Thematic Mapper Plus (ETM+): July 1999 to April 2022
+- Landsat 5 Thematic Mapper (TM): March 1984 to May 2012
+- Landsat 4 Thematic Mapper (TM): August 1982 to December 1993
+
+## Documentation
+Collection 2 Documentation
+- Landsat 8-9 Collection 2 Level 2 Science Product Guide
+- Landsat 4-7 Collection 2 Level 2 Science Product Guide
+- Landsat Cloud Optimized GeoTIFF (COG) Data Format Control Book
+- Landsat 8-9 OLI/TIRS Collection 2 Level 2 Data Format Control Book
+- Landsat 7 ETM+ Collection 2 Level 2 Data Format Control Book
+- Landsat 4-5 TM Collection 2 Level 2 Data Format Control Book
+Atmospheric Auxiliary Data
+Collection 2 Surface Temperature products require atmospheric auxiliary data input from external USGS data sources. USGS retrieves data from the data source and extracts parameters specific to Landsat Collection 2 Level-2 processing. These subset data sets are available for download for users who wish to perform Level-2 processing. It is not necessary for users to download atmospheric auxiliary data sources to use Collection 2 Level-2 products.
+Visit Landsat Collection 2 Atmospheric Auxiliary for additional information.
+
+## Constraints and Caveats
+Most Collection 2 Landsat 4-9 day-lit (descending acquisitions) surface reflectance scenes can be processed to a surface temperature product, but please note the following;
+- Since ASTER GED data are used in the generation of the Landsat surface temperature product, when ASTER GED data are missing, there will be missing data in the ST product. Visit the Landsat Collection 2 Surface Temperature data gaps due to missing ASTER GED page to learn more about missing ASTER GED data in ST products.
+- C2 ST products may display areas of 'blockiness' over small surface targets. Please access the Landsat Collection 2 Known Issues page to learn more.
+- Since ASTER GED represents average emissivity for 2000-2008, the emissivity for any particular Landsat observation needs to be adjusted to the surface conditions at the time of Landsat overpass. An anomaly exists in vegetation adjustment of Landsat emissivity which results erroneous Surface Temperature values wherever NDVI has changed significantly between the ASTER and Landsat eras. Please access the Landsat Collection 2 Known Issues page to learn more.
+- GEOS-5 FP-IT data are used to generate surface temperature products from 2000 to present. NASA’s MERRA-2 data are used to generate surface temperature products from 1982 to 1999.
+- Atmospheric auxiliary data used for processing a Collection 2 Level-1 product into surface temperature are described in the Landsat Atmospheric Auxiliary Data Format Control Book .
+- Data products must contain both optical and thermal data (e.g., LC08 products for Landsat 8) to be successfully processed to surface temperature, as ASTER NDVI is required to temporally adjust the ASTER GED product to the target Landsat scene. Therefore, night time acquisitions cannot be processed to surface temperature.
+- A known error exists in the surface temperature retrievals relative to clouds and possibly cloud shadows. The characterization of these issues has been documented by Cook et al., (2014).
+- For Landsat 7 ETM+ products, Band 6 TOA BT and ST data are generated from ETM+ Band 6 High (6H) and 6 Low (6L) merged together. The merged band contains unsaturated pixels from Band 6H. If Band 6H pixels have a BT outside of the 6H dynamic range (240 to 322 Kelvin) then 6L band pixels are used. Pixels that are saturated in Band 6L remain saturated in the merged Band 6 product. The merged thermal radiance is then used in the creation of the TOA BT and ST data.
+
+## Data Access
+Landsat Collection 2 Level-2 products are available from EarthExplorer (EE). On the Data Set tab, open the "Landsat" category, open "Landsat Collection 2 Level-2", then select the dataset you want to search (Landsat 8-9, Landsat 7, or Landsat 4-5 TM).
+Visit the Landsat Data Access web page for information about bulk download options.
+The USGS Landsat no-cost open data policy remains intact since its inception in 2008.
+
+## References
+Cook, M. (2014). Atmospheric Compensation for a Landsat Land Surface Temperature Product. Thesis. Rochester Institute of Technology. Accessed from https://repository.rit.edu/theses/8513/ .
+Cook, M., Schott, J. R., Mandel, J., & Raqueno, N. (2014). Development of an operational calibration methodology for the Landsat thermal data archive and initial testing of the atmospheric compensation component of a Land Surface Temperature Product from the archive. Remote Sensing, 6 (11), 11244-11266. https://doi.org/10.3390/rs61111244 .
+Berk, A., Anderson, G. P., Acharya, P. K., Bernstein, L. S., Muratov, L., Lee, J., ... & Lockwood, R. B. (2005, June). MODTRAN 5: a reformulated atmospheric band model with auxiliary species and practical multiple scattering options: update. In Defense and Security (pp. 662-667). International Society for Optics and Photonics. https://dx.doi.org/10.1117/12.606026 .
+Cook, M., & Schott, J. R. (2014). Atmospheric Compensation for a Landsat Land Surface Temperature Product. Landsat Science Team Meeting, July 22-24, 2014; Corvallis, Oregon, USA. Accessed from https://www.usgs.gov/landsat-missions/landsat-science-team-meeting-july-22-24-2014 .
+Hulley, G. C., Hughes, C. G., & Hook, S. J. (2012). Quantifying uncertainties in land surface temperature and emissivity retrievals from ASTER and MODIS thermal infrared data. Journal of Geophysical Research: Atmospheres (1984–2012), 117(D23). https://doi.org/10.1029/2012JD018506 .
+Hulley, G. C., Hook, S. J., Abbott, E., Malakar, N., Islam, T., & Abrams, M. (2015). The ASTER Global Emissivity Dataset (ASTER GED): Mapping Earth's emissivity at 100 meter spatial scale. Geophysical Research Letters, 42(19), 7966-7976. https://doi.org/10.1002/2015GL065564 .
+Laraby, K. G., Schott, J. R. (2018). Uncertainty estimation method and Landsat 7 global validation for the Landsat surface temperature product. Remote Sensing of Environment, 216, 472-481. https://doi.org/10.1016/j.rse.2018.06.026
+Laraby, K. G., Schott, J. R., & Raqueno, N. (2016). Developing a confidence metric for the Landsat land surface temperature product. Proc. SPIE 9840, Algorithms and Technologies for Multispectral, Hyperspectral and Ultraspectral Imagery, XXII, 98400C. https://dx.doi.org/10.1117/12.2222582
+Malakar, N. K., Hulley, G. C., Hook, S. J., Laraby, K., Cook, M., & Schott, J. R. (2018). An Operational Land Surface Temperature Product for Landsat Thermal Data: Methodology and Validation. IEEE Transactions on Geoscience and Remote Sensing, (99), 1-19. https://dx.doi.org/10.1109/TGRS.2018.2824828 .
+Mesinger, F., DiMego, G., Kalnay, E., Mitchell, K., Shafran, P. C., Ebisuzaki, W., ... & Ek, M. B. (2006). North American regional reanalysis. Bulletin of the American Meteorological Society, 87(3), 343-360. https://doi.org/10.1175/BAMS-87-3-343 .
+Schaeffer, B. A., Iiames, J., Dwyer, J., Urquhart, E., Salls, W., Rover, J., & Seegers, B., (2018). An initial validation of Landsat 5 and 7 derived surface water temperature for U.S. lakes, reservoirs, and estuaries, International Journal of Remote Sensing, https://dx.doi.org/10.1080/01431161.2018.1471545 .
+
+## Imagery Use
+It is not a requirement, but the following credit may be used in publication or presentation materials to acknowledge the USGS: Landsat Collection 2 Level-2 image courtesy of the U.S. Geological Survey.
+
+## Related
+- Multimedia
+- Publications
+- Web Tools
+
+## Landsat Collection 2 Generation Timeline
+This graphic displays the timeline of generating Landsat Collection 2 Level-1 and Level-2 scene-based products. Landsat Level-1 products
+
+## Landsat Collection 2 Generation Timeline
+This graphic displays the timeline of generating Landsat Collection 2 Level-1 and Level-2 scene-based products. Landsat Level-1 products
+
+## Improving temporal frequency of Landsat surface temperature products using the gap-filling algorithm Improving temporal frequency of Landsat surface temperature products using the gap-filling algorithm
+
+## Landsat Collection 2 Level-2 Science Products Landsat Collection 2 Level-2 Science Products
+
+## EarthExplorer EarthExplorer
+
+## Related
+
+## Landsat Collection 2 Generation Timeline
+This graphic displays the timeline of generating Landsat Collection 2 Level-1 and Level-2 scene-based products. Landsat Level-1 products
+
+## Landsat Collection 2 Generation Timeline
+This graphic displays the timeline of generating Landsat Collection 2 Level-1 and Level-2 scene-based products. Landsat Level-1 products
+
+## Improving temporal frequency of Landsat surface temperature products using the gap-filling algorithm Improving temporal frequency of Landsat surface temperature products using the gap-filling algorithm
+
+## Landsat Collection 2 Level-2 Science Products Landsat Collection 2 Level-2 Science Products
+
+## EarthExplorer EarthExplorer
