@@ -10,7 +10,9 @@ __pycache__/
 
 # generated data (rebuilt by the scripts)
 data/cache/
-data/outputs/
+data/outputs/*
+!data/outputs/eval/
+!data/outputs/eval_log.txt
 data/chroma/
 data/earth_eye.db
 

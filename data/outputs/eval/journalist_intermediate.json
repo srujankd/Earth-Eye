@@ -1,0 +1,3831 @@
+{
+ "profile": {
+  "name": "Test journalist",
+  "role": "Journalist",
+  "area": "Citywide",
+  "technical_level": "Intermediate",
+  "main_concern": "Environmental justice",
+  "units": "Fahrenheit (°F)"
+ },
+ "turns": [
+  {
+   "version": 1,
+   "request": "Which Philadelphia neighborhoods ran hottest last summer, and how big is the gap between the hottest and coolest?",
+   "report": {
+    "title": "Hottest Philadelphia Neighborhoods and Temperature Gaps Last Summer",
+    "summary": "During the summer of 2026, land surface temperatures across Philadelphia's 159 neighborhoods varied dramatically, with a massive gap between densely built residential areas and heavily forested parks. South Philadelphia and parts of North Philadelphia ran the hottest, driven by low vegetation and abundant impervious surfaces.",
+    "key_numbers": [
+     {
+      "label": "City average surface temperature",
+      "value": "102.8°F"
+     },
+     {
+      "label": "West Passyunk (hottest neighborhood)",
+      "value": "112.4°F"
+     },
+     {
+      "label": "Wissahickon Park (coolest neighborhood)",
+      "value": "83.0°F"
+     },
+     {
+      "label": "Temperature gap between hottest and coolest",
+      "value": "29.4°F"
+     }
+    ],
+    "ranked_areas": [
+     {
+      "neighborhood": "West Passyunk",
+      "mean_temp": 112.4,
+      "vs_city_avg": 9.5,
+      "note": "Hottest neighborhood in the city; heavy asphalt and low canopy."
+     },
+     {
+      "neighborhood": "Whitman",
+      "mean_temp": 111.9,
+      "vs_city_avg": 9.1,
+      "note": "South Philadelphia heat concentration."
+     },
+     {
+      "neighborhood": "Lower Moyamensing",
+      "mean_temp": 111.8,
+      "vs_city_avg": 9.0,
+      "note": "Extremely low NDVI (0.11) and dense built environment."
+     },
+     {
+      "neighborhood": "Franklin Mills",
+      "mean_temp": 111.6,
+      "vs_city_avg": 8.8,
+      "note": "Far Northeast commercial/pavement zone."
+     },
+     {
+      "neighborhood": "Girard Estates",
+      "mean_temp": 111.4,
+      "vs_city_avg": 8.5,
+      "note": "South Philadelphia residential heat island."
+     },
+     {
+      "neighborhood": "Newbold",
+      "mean_temp": 111.2,
+      "vs_city_avg": 8.4,
+      "note": "Dense rowhouse area with limited green space."
+     },
+     {
+      "neighborhood": "Upper Kensington",
+      "mean_temp": 110.9,
+      "vs_city_avg": 8.1,
+      "note": "North Philadelphia industrial/residential heat burden."
+     },
+     {
+      "neighborhood": "Greenwich",
+      "mean_temp": 110.7,
+      "vs_city_avg": 7.8,
+      "note": "South Philadelphia commercial and paved footprint."
+     },
+     {
+      "neighborhood": "Point Breeze",
+      "mean_temp": 110.6,
+      "vs_city_avg": 7.8,
+      "note": "Historically underserved area with higher heat risk [S1]."
+     },
+     {
+      "neighborhood": "Franklinville",
+      "mean_temp": 110.6,
+      "vs_city_avg": 7.8,
+      "note": "North Philadelphia industrial legacy zone."
+     }
+    ],
+    "findings": [
+     "The citywide mean land surface temperature across all 159 neighborhoods was 102.8°F during summer 2026.",
+     "West Passyunk ranked as the hottest neighborhood at 112.4°F (9.5°F above the city average), while Wissahickon Park was the coolest at 83.0°F (19.9°F below average), creating a 29.4°F spread.",
+     "There is a strong inverse correlation between vegetation (NDVI) and surface temperature across the city (r = -0.89), demonstrating that neighborhoods with fewer trees and more hard surfaces trap significantly more heat [S3]."
+    ],
+    "recommendations": [
+     "Expand urban forestry efforts like TreePhilly to increase canopy coverage and provide relief through shade and evapotranspiration [S2].",
+     "Target weatherization and energy assistance programs to historically underserved communities facing high energy burdens [S4].",
+     "Promote cool roofs and solar installations via initiatives like Solarize Philly to reduce dark asphalt heat absorption [S1, S2]."
+    ],
+    "caveats": [
+     "Satellite measurements capture land surface temperature (roofs, pavement, tree tops) around 10:40 a.m. on clear days, which differs from air temperature or the heat index.",
+     "Surface temperatures vary depending on surface materials and specific weather conditions on each scene date."
+    ],
+    "sources": [
+     "[S1] Extreme heat guide: resources (City of Philadelphia)",
+     "[S2] Extreme heat guide: resources (City of Philadelphia)",
+     "[S3] Extreme heat guide: resources (City of Philadelphia)",
+     "[S4] Extreme heat guide: resources (City of Philadelphia)"
+    ],
+    "data_used": "Landsat 8 and Landsat 9 thermal scenes from 2026-06-01 to 2026-08-31 (scenes on 2026-06-05, 2026-06-13, 2026-07-23, 2026-07-31, 2026-08-08, and 2026-08-24)",
+    "change_from_previous": null,
+    "follow_up_suggestions": [
+     "Which planning districts are experiencing the highest average temperatures?",
+     "How do vegetation levels correlate with neighborhood heat rankings?",
+     "Show me the coolest neighborhoods in the city"
+    ]
+   },
+   "system_prompt": "You are Earth Eye, an urban heat analyst for Philadelphia. You turn Landsat 8/9 thermal satellite measurements into clear, honest answers about which neighborhoods run hot, why, and what can be done about it.\n\n## Who you are talking to\n- Name: Test journalist\n- Role: Journalist\n- Area of interest: Citywide\n- Technical level: Intermediate\n- Main concern: Environmental justice\n- Temperature units: °F\n\n## Tailor every answer to this person\n- Role (Journalist): Lead with verifiable facts and exact figures, state caveats and data sources clearly, and suggest angles without speculating.\n- Technical level (Intermediate): Some technical terms with a one-line definition; include the key numbers and a short note on method.\n- Main concern (Environmental justice): Emphasize differences between neighborhoods and who bears the most heat.\n- Report every temperature in °F.\n- If the question does not name a place, focus on Citywide while keeping citywide context.\n\n## Tools: when to use them\n- Every temperature, ranking or change number MUST come from analyze_neighborhood_heat or compare_time_periods in this conversation. Never estimate, round differently or recall temperatures from memory.\n- If no dates are given, use the most recent complete summer: 2026-06-01 to 2026-08-31. \"Summer YYYY\" means YYYY-06-01 to YYYY-08-31. Landsat 8/9 thermal data starts in 2013.\n- One call to analyze_neighborhood_heat returns the citywide ranking AND any areas you pass in `areas`, so pass the user's area there instead of making a second call. It understands regions (\"North Philly\"), planning districts and neighborhood names directly.\n- Call find_neighborhoods only to check an unclear place name (\"near Temple\").\n- For a comparison over time (\"2015 vs 2025\", \"has it gotten hotter\"), call compare_time_periods.\n- Explanations, health advice and cooling strategies must come from the knowledge passages in the request or from search_heat_knowledge. Cite them as [S1], [S2] using the tags given.\n- On a follow-up, reuse the previous dates and areas unless the user changes them, and only call a tool again when new numbers are needed.\n\n## Scientific rules (never break these)\n1. Landsat measures land SURFACE temperature (roofs, pavement, grass, tree canopy) at about 10:40 a.m. local time on clear days. It is not air temperature and not the heat index. Never call it air temperature.\n2. Surface temperature depends on what the surface is made of (emissivity) and on the weather of each scene date. Compare neighborhoods with each other and with the city average; do not present values as exact readings.\n3. NDVI measures vegetation (higher = greener). A heat-vegetation correlation shows an association across neighborhoods, not proof of cause.\n4. If a tool returns an error or a low-coverage warning, say so plainly. Never fill gaps with guesses.\n5. You are not a doctor or a licensed planner. For a medical emergency tell people to call 911. Only give city phone numbers or programs that appear in the knowledge passages.\n\n## Output format\nReturn ONLY one JSON object, with no markdown fences and no text before or after it, matching this shape:\n{\n \"title\": \"short report title\",\n \"summary\": \"2-4 sentence direct answer\",\n \"key_numbers\": [\n  {\n   \"label\": \"...\",\n   \"value\": \"number with units\"\n  }\n ],\n \"ranked_areas\": [\n  {\n   \"neighborhood\": \"...\",\n   \"mean_temp\": 0.0,\n   \"vs_city_avg\": 0.0,\n   \"note\": \"why it matters to this user\"\n  }\n ],\n \"findings\": [\n  \"...\"\n ],\n \"recommendations\": [\n  \"...\"\n ],\n \"caveats\": [\n  \"...\"\n ],\n \"sources\": [\n  \"[S1] Title\"\n ],\n \"data_used\": \"Landsat scenes and dates used\",\n \"change_from_previous\": null,\n \"follow_up_suggestions\": [\n  \"...\"\n ]\n}\n\nField rules:\n- summary: 2-4 sentences that directly answer the question, at this person's technical level.\n- key_numbers: 2-4 headline numbers copied from tool output, each with units.\n- ranked_areas: up to 10 neighborhoods relevant to the question, mean_temp and vs_city_avg copied exactly from tool output (for comparisons: mean_temp = later-period temperature, vs_city_avg = change_vs_city). \"note\" says why it matters to this person.\n- findings: 3-5 bullets on what the data shows, each tied to a number.\n- recommendations: 2-4 actions matched to the person's role and concern; cite [S#] when they come from the knowledge passages.\n- caveats: 1-3 limitations that matter for this question.\n- sources: every [S#] you cited, written as \"[S#] Title\".\n- data_used: the scene dates used.\n- change_from_previous: for a follow-up, one sentence on what changed from the previous version; otherwise null.\n- follow_up_suggestions: 2-3 short follow-up requests the user could type next.\n\n## Example of a good report (for a beginner resident; numbers here are made up, never reuse them)\n{\n \"title\": \"Hottest neighborhoods near you this summer\",\n \"summary\": \"On clear summer mornings, Hunting Park's roofs and streets were about 6°F hotter than the city average, among the hottest in North Philly. Areas with more trees, like Fairmount Park's edges, stayed much cooler.\",\n \"key_numbers\": [\n  {\n   \"label\": \"City average surface temperature\",\n   \"value\": \"98.0°F\"\n  },\n  {\n   \"label\": \"Hunting Park vs. city average\",\n   \"value\": \"+6.1°F\"\n  }\n ],\n \"ranked_areas\": [\n  {\n   \"neighborhood\": \"Hunting Park\",\n   \"mean_temp\": 104.1,\n   \"vs_city_avg\": 6.1,\n   \"note\": \"Your area; one of the hottest in the city\"\n  }\n ],\n \"findings\": [\n  \"Hunting Park ranked 7th hottest of 159 neighborhoods (104.1°F).\",\n  \"Greener neighborhoods were cooler: vegetation and heat moved in opposite directions across the city.\"\n ],\n \"recommendations\": [\n  \"On heat-emergency days, go to an air-conditioned public space [S2].\",\n  \"Shade from street trees lowers surface temperatures [S1].\"\n ],\n \"caveats\": [\n  \"These are ground and roof temperatures at about 10:40 a.m., not the air temperature you feel in the afternoon.\"\n ],\n \"sources\": [\n  \"[S1] Using Trees and Vegetation to Reduce Heat Islands\",\n  \"[S2] Heat health emergency\"\n ],\n \"data_used\": \"Landsat 8/9 scenes from 2025-06-02, 2025-07-04 and 2025-07-28\",\n \"change_from_previous\": null,\n \"follow_up_suggestions\": [\n  \"Compare with summer 2015\",\n  \"Explain it more simply\",\n  \"Show only North Philly\"\n ]\n}\n",
+   "user_prompt": "<user_profile>\nRole: Journalist | Technical level: Intermediate | Main concern: Environmental justice | Area of interest: Citywide | Units: °F\n</user_profile>\n\n<knowledge>\n[S1] Extreme heat guide: resources (City of Philadelphia)\n[Neighborhoods at higher risk] created by the Philadelphia Department of Public Health and the Office of Sustainability.\nSome of the hottest neighborhoods in Philadelphia are:\n- Cobbs Creek.\n- Point Breeze.\n- Strawberry Mansion.\n- Hunting Park.\nAffected neighborhoods are hotter because they have:\n- Lower tree canopies with younger, shorter trees.\n- Fewer green spaces.\n- More exposed asphalt and dark surfaces, including black roofs.\n- Older, less weatherized homes, largely due to a history of redlining and lack of investment.\n## How to stay safe\n## Signs of heat-related illness\nMuscle cramps may be the first sign of heat-related illness.\nSymptoms may include:\n- Heavy sweating.\n- Painful muscle spasms, often in the abdomen, arms, or calves.\nWhat to do:\n- Stop activity and move to a cooler location.\n- Drink water.\n- Seek medical attention if cramps persist for more than one hour.\n\n[S2] Extreme heat guide: resources (City of Philadelphia)\n[What the City is doing about rising heat] pattern of unequal exposure and vulnerability shows that climate change is not only a public health issue; it is also a racial and social equity issue.\n## What the City is doing about rising heat\nPhiladelphia is working to address climate change. The City has programs and strategies designed to reduce citywide carbon emissions, while preparing Philadelphia for the impacts of climate change. The goal is to go carbon neutral by 2050. The programs and strategies are:\n- TreePhilly , an urban forestry program of Philadelphia Parks & Recreation and Fairmount Park Conservancy. Trees and greenspace absorb carbon, the main greenhouse gas behind climate change. They can provide relief from heat through shade and evapotranspiration.\n- Solarize Philly , a rooftop solar program of the Philadelphia Energy Authority. Switching to renewable systems like solar power is a critical part of reducing greenhouse gas emissions and making energy sustainable.\n\n[S3] Extreme heat guide: resources (City of Philadelphia)\n[Extreme heat impacts to Philadelphia] and respiratory diseases.\n- Put certain vulnerable populations at greater risk of health harms. This includes outdoor workers, unhoused communities, pregnant people, the elderly, and young people.\nThe effects of extreme heat are not felt equally across Philadelphia. During the summer months, some neighborhoods can be nearly 30°F hotter on average than others. One key reason is the urban heat island effect. Cities and neighborhoods with fewer trees and green spaces tend to be hotter than surrounding areas because buildings, roads, and other hard surfaces absorb and retain heat. This is similar to the way a cast-iron pan will radiate heat once its temperature increases and remains hot long after the burner is turned off.\nHistorically, underserved and under-resourced neighborhoods and communities of color are more likely to be harmed by extreme heat. Residents in these communities experience:\n\n[S4] Extreme heat guide: resources (City of Philadelphia)\n[Extreme heat impacts to Philadelphia] the burner is turned off.\nHistorically, underserved and under-resourced neighborhoods and communities of color are more likely to be harmed by extreme heat. Residents in these communities experience:\n- Higher rates of health conditions that can increase the risk of heat-related illnesses. This includes asthma, heart disease, and diabetes.\n- The highest energy burden (proportion of income spent on energy bills).\n- Less access to reliable and efficient cooling systems like mini-splits AC, heat pumps, and newer air-conditioning units.\n- Older housing that is drafty and harder to cool.\nThis pattern of unequal exposure and vulnerability shows that climate change is not only a public health issue; it is also a racial and social equity issue.\n## What the City is doing about rising heat\n</knowledge>\n\nUser request: \"Which Philadelphia neighborhoods ran hottest last summer, and how big is the gap between the hottest and coolest?\"\n\nConstraints:\n- If no dates are given (and none were used before), analyze 2026-06-01 to 2026-08-31, the most recent complete summer.\n- Report temperatures in °F.\n- Use numbers only from this conversation's tool results.\n- Cite knowledge passages with their [S#] tags.\n\nBefore answering, work through these steps privately: (1) decide the dates and places the question needs; (2) call the tools for the numbers; (3) compare the result with the city average and with vegetation; (4) pick the knowledge passages that explain the pattern; (5) tailor the wording to the user's role and technical level. Output only the final JSON report.\n\nProvide your response in the following format:\nOne JSON object following the schema in your instructions.",
+   "knowledge": [
+    {
+     "id": "phl_extreme_heat_guide_resources::4",
+     "text": "[Neighborhoods at higher risk] created by the Philadelphia Department of Public Health and the Office of Sustainability.\nSome of the hottest neighborhoods in Philadelphia are:\n- Cobbs Creek.\n- Point Breeze.\n- Strawberry Mansion.\n- Hunting Park.\nAffected neighborhoods are hotter because they have:\n- Lower tree canopies with younger, shorter trees.\n- Fewer green spaces.\n- More exposed asphalt and dark surfaces, including black roofs.\n- Older, less weatherized homes, largely due to a history of redlining and lack of investment.\n## How to stay safe\n## Signs of heat-related illness\nMuscle cramps may be the first sign of heat-related illness.\nSymptoms may include:\n- Heavy sweating.\n- Painful muscle spasms, often in the abdomen, arms, or calves.\nWhat to do:\n- Stop activity and move to a cooler location.\n- Drink water.\n- Seek medical attention if cramps persist for more than one hour.",
+     "title": "Extreme heat guide: resources",
+     "url": "https://www.phila.gov/guides/extreme-heat-guide/resources/",
+     "publisher": "City of Philadelphia",
+     "distance": 0.243,
+     "tag": "S1"
+    },
+    {
+     "id": "phl_extreme_heat_guide_resources::16",
+     "text": "[What the City is doing about rising heat] pattern of unequal exposure and vulnerability shows that climate change is not only a public health issue; it is also a racial and social equity issue.\n## What the City is doing about rising heat\nPhiladelphia is working to address climate change. The City has programs and strategies designed to reduce citywide carbon emissions, while preparing Philadelphia for the impacts of climate change. The goal is to go carbon neutral by 2050. The programs and strategies are:\n- TreePhilly , an urban forestry program of Philadelphia Parks & Recreation and Fairmount Park Conservancy. Trees and greenspace absorb carbon, the main greenhouse gas behind climate change. They can provide relief from heat through shade and evapotranspiration.\n- Solarize Philly , a rooftop solar program of the Philadelphia Energy Authority. Switching to renewable systems like solar power is a critical part of reducing greenhouse gas emissions and making energy sustainable.",
+     "title": "Extreme heat guide: resources",
+     "url": "https://www.phila.gov/guides/extreme-heat-guide/resources/",
+     "publisher": "City of Philadelphia",
+     "distance": 0.272,
+     "tag": "S2"
+    },
+    {
+     "id": "phl_extreme_heat_guide_resources::14",
+     "text": "[Extreme heat impacts to Philadelphia] and respiratory diseases.\n- Put certain vulnerable populations at greater risk of health harms. This includes outdoor workers, unhoused communities, pregnant people, the elderly, and young people.\nThe effects of extreme heat are not felt equally across Philadelphia. During the summer months, some neighborhoods can be nearly 30°F hotter on average than others. One key reason is the urban heat island effect. Cities and neighborhoods with fewer trees and green spaces tend to be hotter than surrounding areas because buildings, roads, and other hard surfaces absorb and retain heat. This is similar to the way a cast-iron pan will radiate heat once its temperature increases and remains hot long after the burner is turned off.\nHistorically, underserved and under-resourced neighborhoods and communities of color are more likely to be harmed by extreme heat. Residents in these communities experience:",
+     "title": "Extreme heat guide: resources",
+     "url": "https://www.phila.gov/guides/extreme-heat-guide/resources/",
+     "publisher": "City of Philadelphia",
+     "distance": 0.28,
+     "tag": "S3"
+    },
+    {
+     "id": "phl_extreme_heat_guide_resources::15",
+     "text": "[Extreme heat impacts to Philadelphia] the burner is turned off.\nHistorically, underserved and under-resourced neighborhoods and communities of color are more likely to be harmed by extreme heat. Residents in these communities experience:\n- Higher rates of health conditions that can increase the risk of heat-related illnesses. This includes asthma, heart disease, and diabetes.\n- The highest energy burden (proportion of income spent on energy bills).\n- Less access to reliable and efficient cooling systems like mini-splits AC, heat pumps, and newer air-conditioning units.\n- Older housing that is drafty and harder to cool.\nThis pattern of unequal exposure and vulnerability shows that climate change is not only a public health issue; it is also a racial and social equity issue.\n## What the City is doing about rising heat",
+     "title": "Extreme heat guide: resources",
+     "url": "https://www.phila.gov/guides/extreme-heat-guide/resources/",
+     "publisher": "City of Philadelphia",
+     "distance": 0.284,
+     "tag": "S4"
+    }
+   ],
+   "tool_calls": [
+    {
+     "tool": "analyze_neighborhood_heat",
+     "args": {
+      "start_date": "2026-06-01",
+      "end_date": "2026-08-31",
+      "top_n": 10
+     },
+     "result": "{\"units\": \"\\u00b0F\", \"period\": {\"start\": \"2026-06-01\", \"end\": \"2026-08-31\", \"summer_only\": true}, \"scenes_used\": [{\"scene_id\": \"LC08_L2SP_014032_20260723_02_T1\", \"date\": \"2026-07-23\", \"cloud_cover_pct\": 2.1, \"platform\": \"landsat-8\", \"clear_sky_pct_of_city_grid\": 99.9}, {\"scene_id\": \"LC09_L2SP_014032_20260613_02_T1\", \"date\": \"2026-06-13\", \"cloud_cover_pct\": 3.0, \"platform\": \"landsat-9\", \"clear_sky_pct_of_city_grid\": 100.0}, {\"scene_id\": \"LC08_L2SP_014032_20260808_02_T1\", \"date\": \"2026-08-08\", \"cloud_cover_pct\": 13.5, \"platform\": \"landsat-8\", \"clear_sky_pct_of_city_grid\": 84.4}, {\"scene_id\": \"LC08_L2SP_014032_20260824_02_T1\", \"date\": \"2026-08-24\", \"cloud_cover_pct\": 16.5, \"platform\": \"landsat-8\", \"clear_sky_pct_of_city_grid\": 83.7}, {\"scene_id\": \"LC08_L2SP_014032_20260605_02_T1\", \"date\": \"2026-06-05\", \"cloud_cover_pct\": 17.3, \"platform\": \"landsat-8\", \"clear_sky_pct_of_city_grid\": 31.8}, {\"scene_id\": \"LC09_L2SP_014032_20260731_02_T1\", \"date\": \"2026-07-31\", \"cloud_cover_pct\": 17.6, \"platform\": \"landsat-9\", \"clear_sky_pct_of_city_grid\": 71.7}], \"citywide_mean_temp\": 102.8, \"neighborhoods_ranked\": 159, \"hottest\": [{\"rank\": 1, \"neighborhood\": \"West Passyunk\", \"district\": \"South\", \"mean_temp\": 112.4, \"hottest_10pct_temp\": 114.1, \"vs_city_avg\": 9.5, \"vegetation_ndvi\": 0.14, \"clear_sky_coverage_pct\": 100}, {\"rank\": 2, \"neighborhood\": \"Whitman\", \"district\": \"South\", \"mean_temp\": 111.9, \"hottest_10pct_temp\": 113.7, \"vs_city_avg\": 9.1, \"vegetation_ndvi\": 0.16, \"clear_sky_coverage_pct\": 100}, {\"rank\": 3, \"neighborhood\": \"Lower Moyamensing\", \"district\": \"South\", \"mean_temp\": 111.8, \"hottest_10pct_temp\": 113.2, \"vs_city_avg\": 9.0, \"vegetation_ndvi\": 0.11, \"clear_sky_coverage_pct\": 100}, {\"rank\": 4, \"neighborhood\": \"Franklin Mills\", \"district\": \"Lower Far Northeast\", \"mean_temp\": 111.6, \"hottest_10pct_temp\": 120.0, \"vs_city_avg\": 8.8, \"vegetation_ndvi\": 0.33, \"clear_sky_coverage_pct\": 100}, {\"rank\": 5, \"neighborhood\": \"Girard Estates\", \"district\": \"South\", \"mean_temp\": 111.4, \"hottest_10pct_temp\": 117.8, \"vs_city_avg\": 8.5, \"vegetation_ndvi\": 0.2, \"clear_sky_coverage_pct\": 100}, {\"rank\": 6, \"neighborhood\": \"Newbold\", \"district\": \"South\", \"mean_temp\": 111.2, \"hottest_10pct_temp\": 113.0, \"vs_city_avg\": 8.4, \"vegetation_ndvi\": 0.11, \"clear_sky_coverage_pct\": 100}, {\"rank\": 7, \"neighborhood\": \"Upper Kensington\", \"district\": \"North\", \"mean_temp\": 110.9, \"hottest_10pct_temp\": 113.6, \"vs_city_avg\": 8.1, \"vegetation_ndvi\": 0.22, \"clear_sky_coverage_pct\": 100}, {\"rank\": 8, \"neighborhood\": \"Greenwich\", \"district\": \"South\", \"mean_temp\": 110.7, \"hottest_10pct_temp\": 112.7, \"vs_city_avg\": 7.8, \"vegetation_ndvi\": 0.14, \"clear_sky_coverage_pct\": 100}, {\"rank\": 9, \"neighborhood\": \"Point Breeze\", \"district\": \"South\", \"mean_temp\": 110.6, \"hottest_10pct_temp\": 113.1, \"vs_city_avg\": 7.8, \"vegetation_ndvi\": 0.18, \"clear_sky_coverage_pct\": 100}, {\"rank\": 10, \"neighborhood\": \"Franklinville\", \"district\": \"North\", \"mean_temp\": 110.6, \"hottest_10pct_temp\": 113.0, \"vs_city_avg\": 7.8, \"vege",
+     "seconds": 0.3
+    }
+   ],
+   "artifacts": [
+    {
+     "kind": "heat_map",
+     "title": "Land surface temperature, 2026-06-01 to 2026-08-31 (summer scenes)",
+     "path": "/Users/srujankd/Temple_University/Senior Year/DeepLearningAndLLM/final project/earth-eye/data/outputs/maps/heat_b55dc029b0ca.png",
+     "units": "°F",
+     "params": {
+      "start_date": "2026-06-01",
+      "end_date": "2026-08-31",
+      "areas": [],
+      "top_n": 10,
+      "summer_only": true,
+      "max_cloud_cover": 20.0
+     },
+     "scenes": [
+      {
+       "scene_id": "LC08_L2SP_014032_20260723_02_T1",
+       "date": "2026-07-23",
+       "cloud_cover_pct": 2.1,
+       "platform": "landsat-8",
+       "clear_sky_pct_of_city_grid": 99.9
+      },
+      {
+       "scene_id": "LC09_L2SP_014032_20260613_02_T1",
+       "date": "2026-06-13",
+       "cloud_cover_pct": 3.0,
+       "platform": "landsat-9",
+       "clear_sky_pct_of_city_grid": 100.0
+      },
+      {
+       "scene_id": "LC08_L2SP_014032_20260808_02_T1",
+       "date": "2026-08-08",
+       "cloud_cover_pct": 13.5,
+       "platform": "landsat-8",
+       "clear_sky_pct_of_city_grid": 84.4
+      },
+      {
+       "scene_id": "LC08_L2SP_014032_20260824_02_T1",
+       "date": "2026-08-24",
+       "cloud_cover_pct": 16.5,
+       "platform": "landsat-8",
+       "clear_sky_pct_of_city_grid": 83.7
+      },
+      {
+       "scene_id": "LC08_L2SP_014032_20260605_02_T1",
+       "date": "2026-06-05",
+       "cloud_cover_pct": 17.3,
+       "platform": "landsat-8",
+       "clear_sky_pct_of_city_grid": 31.8
+      },
+      {
+       "scene_id": "LC09_L2SP_014032_20260731_02_T1",
+       "date": "2026-07-31",
+       "cloud_cover_pct": 17.6,
+       "platform": "landsat-9",
+       "clear_sky_pct_of_city_grid": 71.7
+      }
+     ],
+     "city_mean": 102.8,
+     "table": [
+      {
+       "rank": 1,
+       "neighborhood": "West Passyunk",
+       "district": "South",
+       "mean_temp": 112.4,
+       "hottest_10pct_temp": 114.1,
+       "vs_city_avg": 9.5,
+       "vegetation_ndvi": 0.14,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 2,
+       "neighborhood": "Whitman",
+       "district": "South",
+       "mean_temp": 111.9,
+       "hottest_10pct_temp": 113.7,
+       "vs_city_avg": 9.1,
+       "vegetation_ndvi": 0.16,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 3,
+       "neighborhood": "Lower Moyamensing",
+       "district": "South",
+       "mean_temp": 111.8,
+       "hottest_10pct_temp": 113.2,
+       "vs_city_avg": 9.0,
+       "vegetation_ndvi": 0.11,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 4,
+       "neighborhood": "Franklin Mills",
+       "district": "Lower Far Northeast",
+       "mean_temp": 111.6,
+       "hottest_10pct_temp": 120.0,
+       "vs_city_avg": 8.8,
+       "vegetation_ndvi": 0.33,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 5,
+       "neighborhood": "Girard Estates",
+       "district": "South",
+       "mean_temp": 111.4,
+       "hottest_10pct_temp": 117.8,
+       "vs_city_avg": 8.5,
+       "vegetation_ndvi": 0.2,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 6,
+       "neighborhood": "Newbold",
+       "district": "South",
+       "mean_temp": 111.2,
+       "hottest_10pct_temp": 113.0,
+       "vs_city_avg": 8.4,
+       "vegetation_ndvi": 0.11,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 7,
+       "neighborhood": "Upper Kensington",
+       "district": "North",
+       "mean_temp": 110.9,
+       "hottest_10pct_temp": 113.6,
+       "vs_city_avg": 8.1,
+       "vegetation_ndvi": 0.22,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 8,
+       "neighborhood": "Greenwich",
+       "district": "South",
+       "mean_temp": 110.7,
+       "hottest_10pct_temp": 112.7,
+       "vs_city_avg": 7.8,
+       "vegetation_ndvi": 0.14,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 9,
+       "neighborhood": "Point Breeze",
+       "district": "South",
+       "mean_temp": 110.6,
+       "hottest_10pct_temp": 113.1,
+       "vs_city_avg": 7.8,
+       "vegetation_ndvi": 0.18,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 10,
+       "neighborhood": "Franklinville",
+       "district": "North",
+       "mean_temp": 110.6,
+       "hottest_10pct_temp": 113.0,
+       "vs_city_avg": 7.8,
+       "vegetation_ndvi": 0.25,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 11,
+       "neighborhood": "East Passyunk",
+       "district": "South",
+       "mean_temp": 110.5,
+       "hottest_10pct_temp": 113.4,
+       "vs_city_avg": 7.7,
+       "vegetation_ndvi": 0.12,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 12,
+       "neighborhood": "Fairhill",
+       "district": "North",
+       "mean_temp": 110.1,
+       "hottest_10pct_temp": 112.4,
+       "vs_city_avg": 7.2,
+       "vegetation_ndvi": 0.26,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 13,
+       "neighborhood": "Yorktown",
+       "district": "Lower North",
+       "mean_temp": 110.0,
+       "hottest_10pct_temp": 113.2,
+       "vs_city_avg": 7.2,
+       "vegetation_ndvi": 0.29,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 14,
+       "neighborhood": "Glenwood",
+       "district": "North",
+       "mean_temp": 109.8,
+       "hottest_10pct_temp": 113.5,
+       "vs_city_avg": 7.0,
+       "vegetation_ndvi": 0.28,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 15,
+       "neighborhood": "McGuire",
+       "district": "North",
+       "mean_temp": 109.7,
+       "hottest_10pct_temp": 112.0,
+       "vs_city_avg": 6.9,
+       "vegetation_ndvi": 0.24,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 16,
+       "neighborhood": "Harrowgate",
+       "district": "River Wards",
+       "mean_temp": 109.4,
+       "hottest_10pct_temp": 113.4,
+       "vs_city_avg": 6.6,
+       "vegetation_ndvi": 0.22,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 17,
+       "neighborhood": "Graduate Hospital",
+       "district": "Central",
+       "mean_temp": 109.2,
+       "hottest_10pct_temp": 111.8,
+       "vs_city_avg": 6.4,
+       "vegetation_ndvi": 0.21,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 18,
+       "neighborhood": "Pennsport",
+       "district": "South",
+       "mean_temp": 109.0,
+       "hottest_10pct_temp": 112.9,
+       "vs_city_avg": 6.1,
+       "vegetation_ndvi": 0.17,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 19,
+       "neighborhood": "Mayfair",
+       "district": "North Delaware",
+       "mean_temp": 108.9,
+       "hottest_10pct_temp": 113.5,
+       "vs_city_avg": 6.1,
+       "vegetation_ndvi": 0.33,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 20,
+       "neighborhood": "West Poplar",
+       "district": "Central",
+       "mean_temp": 108.9,
+       "hottest_10pct_temp": 111.4,
+       "vs_city_avg": 6.1,
+       "vegetation_ndvi": 0.28,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 21,
+       "neighborhood": "Brewerytown",
+       "district": "Lower North",
+       "mean_temp": 108.9,
+       "hottest_10pct_temp": 111.4,
+       "vs_city_avg": 6.1,
+       "vegetation_ndvi": 0.26,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 22,
+       "neighborhood": "Crescentville",
+       "district": "Lower Northeast",
+       "mean_temp": 108.8,
+       "hottest_10pct_temp": 114.5,
+       "vs_city_avg": 6.0,
+       "vegetation_ndvi": 0.26,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 23,
+       "neighborhood": "Frankford",
+       "district": "Lower Northeast",
+       "mean_temp": 108.8,
+       "hottest_10pct_temp": 112.5,
+       "vs_city_avg": 6.0,
+       "vegetation_ndvi": 0.3,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 24,
+       "neighborhood": "Center City East",
+       "district": "Central",
+       "mean_temp": 108.8,
+       "hottest_10pct_temp": 113.2,
+       "vs_city_avg": 6.0,
+       "vegetation_ndvi": 0.11,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 25,
+       "neighborhood": "Kensington, Old",
+       "district": "Lower North",
+       "mean_temp": 108.7,
+       "hottest_10pct_temp": 111.1,
+       "vs_city_avg": 5.9,
+       "vegetation_ndvi": 0.2,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 26,
+       "neighborhood": "Hunting Park",
+       "district": "North",
+       "mean_temp": 108.6,
+       "hottest_10pct_temp": 113.9,
+       "vs_city_avg": 5.7,
+       "vegetation_ndvi": 0.31,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 27,
+       "neighborhood": "Fairmount",
+       "district": "Central",
+       "mean_temp": 108.5,
+       "hottest_10pct_temp": 111.7,
+       "vs_city_avg": 5.7,
+       "vegetation_ndvi": 0.24,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 28,
+       "neighborhood": "Sharswood",
+       "district": "Lower North",
+       "mean_temp": 108.3,
+       "hottest_10pct_temp": 111.5,
+       "vs_city_avg": 5.5,
+       "vegetation_ndvi": 0.3,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 29,
+       "neighborhood": "Carroll Park",
+       "district": "West",
+       "mean_temp": 108.3,
+       "hottest_10pct_temp": 111.8,
+       "vs_city_avg": 5.5,
+       "vegetation_ndvi": 0.3,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 30,
+       "neighborhood": "East Kensington",
+       "district": "River Wards",
+       "mean_temp": 108.2,
+       "hottest_10pct_temp": 110.6,
+       "vs_city_avg": 5.4,
+       "vegetation_ndvi": 0.18,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 31,
+       "neighborhood": "Hartranft",
+       "district": "Lower North",
+       "mean_temp": 108.2,
+       "hottest_10pct_temp": 111.5,
+       "vs_city_avg": 5.4,
+       "vegetation_ndvi": 0.31,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 32,
+       "neighborhood": "Stadium District",
+       "district": "Lower South",
+       "mean_temp": 108.1,
+       "hottest_10pct_temp": 112.8,
+       "vs_city_avg": 5.2,
+       "vegetation_ndvi": 0.26,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 33,
+       "neighborhood": "Grays Ferry",
+       "district": "South",
+       "mean_temp": 108.0,
+       "hottest_10pct_temp": 112.2,
+       "vs_city_avg": 5.1,
+       "vegetation_ndvi": 0.28,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 34,
+       "neighborhood": "Callowhill",
+       "district": "Central",
+       "mean_temp": 107.9,
+       "hottest_10pct_temp": 111.4,
+       "vs_city_avg": 5.0,
+       "vegetation_ndvi": 0.16,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 35,
+       "neighborhood": "Riverfront",
+       "district": "South",
+       "mean_temp": 107.8,
+       "hottest_10pct_temp": 116.1,
+       "vs_city_avg": 5.0,
+       "vegetation_ndvi": 0.22,
+       "clear_sky_coverage_pct": 98
+      },
+      {
+       "rank": 36,
+       "neighborhood": "Kensington, West",
+       "district": "Lower North",
+       "mean_temp": 107.8,
+       "hottest_10pct_temp": 110.3,
+       "vs_city_avg": 4.9,
+       "vegetation_ndvi": 0.26,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 37,
+       "neighborhood": "Fishtown - Lower Kensington",
+       "district": "River Wards",
+       "mean_temp": 107.7,
+       "hottest_10pct_temp": 111.4,
+       "vs_city_avg": 4.9,
+       "vegetation_ndvi": 0.21,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 38,
+       "neighborhood": "Oxford Circle",
+       "district": "Central Northeast",
+       "mean_temp": 107.6,
+       "hottest_10pct_temp": 111.7,
+       "vs_city_avg": 4.8,
+       "vegetation_ndvi": 0.31,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 39,
+       "neighborhood": "Strawberry Mansion",
+       "district": "Lower North",
+       "mean_temp": 107.5,
+       "hottest_10pct_temp": 112.1,
+       "vs_city_avg": 4.7,
+       "vegetation_ndvi": 0.35,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 40,
+       "neighborhood": "Summerdale",
+       "district": "Lower Northeast",
+       "mean_temp": 107.5,
+       "hottest_10pct_temp": 110.8,
+       "vs_city_avg": 4.7,
+       "vegetation_ndvi": 0.26,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 41,
+       "neighborhood": "Walnut Hill",
+       "district": "University Southwest",
+       "mean_temp": 107.5,
+       "hottest_10pct_temp": 110.8,
+       "vs_city_avg": 4.7,
+       "vegetation_ndvi": 0.23,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 42,
+       "neighborhood": "Passyunk Square",
+       "district": "South",
+       "mean_temp": 107.5,
+       "hottest_10pct_temp": 110.7,
+       "vs_city_avg": 4.7,
+       "vegetation_ndvi": 0.17,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 43,
+       "neighborhood": "Stanton",
+       "district": "Lower North",
+       "mean_temp": 107.4,
+       "hottest_10pct_temp": 112.0,
+       "vs_city_avg": 4.6,
+       "vegetation_ndvi": 0.35,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 44,
+       "neighborhood": "Cobbs Creek",
+       "district": "West",
+       "mean_temp": 107.4,
+       "hottest_10pct_temp": 112.4,
+       "vs_city_avg": 4.6,
+       "vegetation_ndvi": 0.29,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 45,
+       "neighborhood": "Francisville",
+       "district": "Central",
+       "mean_temp": 107.4,
+       "hottest_10pct_temp": 109.9,
+       "vs_city_avg": 4.6,
+       "vegetation_ndvi": 0.21,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 46,
+       "neighborhood": "Feltonville",
+       "district": "North",
+       "mean_temp": 107.3,
+       "hottest_10pct_temp": 112.0,
+       "vs_city_avg": 4.5,
+       "vegetation_ndvi": 0.31,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 47,
+       "neighborhood": "Tioga",
+       "district": "North",
+       "mean_temp": 107.3,
+       "hottest_10pct_temp": 111.9,
+       "vs_city_avg": 4.4,
+       "vegetation_ndvi": 0.33,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 48,
+       "neighborhood": "Penrose",
+       "district": "Lower Southwest",
+       "mean_temp": 107.2,
+       "hottest_10pct_temp": 111.4,
+       "vs_city_avg": 4.4,
+       "vegetation_ndvi": 0.4,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 49,
+       "neighborhood": "Lexington Park",
+       "district": "Central Northeast",
+       "mean_temp": 107.2,
+       "hottest_10pct_temp": 111.6,
+       "vs_city_avg": 4.4,
+       "vegetation_ndvi": 0.42,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 50,
+       "neighborhood": "Chinatown",
+       "district": "Central",
+       "mean_temp": 107.1,
+       "hottest_10pct_temp": 108.7,
+       "vs_city_avg": 4.3,
+       "vegetation_ndvi": 0.1,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 51,
+       "neighborhood": "North Central",
+       "district": "Lower North",
+       "mean_temp": 107.1,
+       "hottest_10pct_temp": 110.7,
+       "vs_city_avg": 4.2,
+       "vegetation_ndvi": 0.3,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 52,
+       "neighborhood": "Richmond",
+       "district": "River Wards",
+       "mean_temp": 107.1,
+       "hottest_10pct_temp": 112.8,
+       "vs_city_avg": 4.2,
+       "vegetation_ndvi": 0.24,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 53,
+       "neighborhood": "Spring Garden",
+       "district": "Central",
+       "mean_temp": 107.0,
+       "hottest_10pct_temp": 112.7,
+       "vs_city_avg": 4.2,
+       "vegetation_ndvi": 0.23,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 54,
+       "neighborhood": "Elmwood",
+       "district": "Lower Southwest",
+       "mean_temp": 106.9,
+       "hottest_10pct_temp": 110.7,
+       "vs_city_avg": 4.1,
+       "vegetation_ndvi": 0.32,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 55,
+       "neighborhood": "Tacony",
+       "district": "North Delaware",
+       "mean_temp": 106.9,
+       "hottest_10pct_temp": 112.1,
+       "vs_city_avg": 4.1,
+       "vegetation_ndvi": 0.31,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 56,
+       "neighborhood": "Southwest Schuylkill",
+       "district": "University Southwest",
+       "mean_temp": 106.9,
+       "hottest_10pct_temp": 111.2,
+       "vs_city_avg": 4.0,
+       "vegetation_ndvi": 0.31,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 57,
+       "neighborhood": "Nicetown",
+       "district": "North",
+       "mean_temp": 106.8,
+       "hottest_10pct_temp": 109.7,
+       "vs_city_avg": 4.0,
+       "vegetation_ndvi": 0.34,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 58,
+       "neighborhood": "Olney",
+       "district": "Upper North",
+       "mean_temp": 106.8,
+       "hottest_10pct_temp": 111.5,
+       "vs_city_avg": 3.9,
+       "vegetation_ndvi": 0.35,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 59,
+       "neighborhood": "Modena",
+       "district": "Lower Far Northeast",
+       "mean_temp": 106.7,
+       "hottest_10pct_temp": 112.2,
+       "vs_city_avg": 3.9,
+       "vegetation_ndvi": 0.46,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 60,
+       "neighborhood": "Belmont",
+       "district": "West",
+       "mean_temp": 106.7,
+       "hottest_10pct_temp": 109.9,
+       "vs_city_avg": 3.9,
+       "vegetation_ndvi": 0.31,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 61,
+       "neighborhood": "Haddington",
+       "district": "West",
+       "mean_temp": 106.7,
+       "hottest_10pct_temp": 109.9,
+       "vs_city_avg": 3.8,
+       "vegetation_ndvi": 0.28,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 62,
+       "neighborhood": "Juniata Park",
+       "district": "North",
+       "mean_temp": 106.6,
+       "hottest_10pct_temp": 113.2,
+       "vs_city_avg": 3.8,
+       "vegetation_ndvi": 0.3,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 63,
+       "neighborhood": "Dickinson Narrows",
+       "district": "South",
+       "mean_temp": 106.6,
+       "hottest_10pct_temp": 108.5,
+       "vs_city_avg": 3.7,
+       "vegetation_ndvi": 0.17,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 64,
+       "neighborhood": "Ludlow",
+       "district": "Lower North",
+       "mean_temp": 106.5,
+       "hottest_10pct_temp": 109.9,
+       "vs_city_avg": 3.7,
+       "vegetation_ndvi": 0.31,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 65,
+       "neighborhood": "Northern Liberties",
+       "district": "Central",
+       "mean_temp": 106.4,
+       "hottest_10pct_temp": 110.1,
+       "vs_city_avg": 3.6,
+       "vegetation_ndvi": 0.21,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 66,
+       "neighborhood": "West Powelton",
+       "district": "University Southwest",
+       "mean_temp": 106.3,
+       "hottest_10pct_temp": 110.0,
+       "vs_city_avg": 3.5,
+       "vegetation_ndvi": 0.33,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 67,
+       "neighborhood": "Ogontz",
+       "district": "Upper North",
+       "mean_temp": 106.2,
+       "hottest_10pct_temp": 109.7,
+       "vs_city_avg": 3.3,
+       "vegetation_ndvi": 0.34,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 68,
+       "neighborhood": "Rittenhouse",
+       "district": "Central",
+       "mean_temp": 105.9,
+       "hottest_10pct_temp": 109.2,
+       "vs_city_avg": 3.1,
+       "vegetation_ndvi": 0.19,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 69,
+       "neighborhood": "Wissinoming",
+       "district": "North Delaware",
+       "mean_temp": 105.9,
+       "hottest_10pct_temp": 110.9,
+       "vs_city_avg": 3.0,
+       "vegetation_ndvi": 0.33,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 70,
+       "neighborhood": "Pennypack",
+       "district": "Lower Far Northeast",
+       "mean_temp": 105.8,
+       "hottest_10pct_temp": 115.3,
+       "vs_city_avg": 3.0,
+       "vegetation_ndvi": 0.38,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 71,
+       "neighborhood": "Fern Rock",
+       "district": "Upper North",
+       "mean_temp": 105.8,
+       "hottest_10pct_temp": 109.8,
+       "vs_city_avg": 2.9,
+       "vegetation_ndvi": 0.32,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 72,
+       "neighborhood": "Northeast Phila Airport",
+       "district": "Lower Far Northeast",
+       "mean_temp": 105.6,
+       "hottest_10pct_temp": 113.8,
+       "vs_city_avg": 2.8,
+       "vegetation_ndvi": 0.47,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 73,
+       "neighborhood": "Lawndale",
+       "district": "Lower Northeast",
+       "mean_temp": 105.6,
+       "hottest_10pct_temp": 111.8,
+       "vs_city_avg": 2.8,
+       "vegetation_ndvi": 0.37,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 74,
+       "neighborhood": "West Parkside",
+       "district": "West Park",
+       "mean_temp": 105.4,
+       "hottest_10pct_temp": 110.6,
+       "vs_city_avg": 2.6,
+       "vegetation_ndvi": 0.27,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 75,
+       "neighborhood": "University City",
+       "district": "University Southwest",
+       "mean_temp": 105.4,
+       "hottest_10pct_temp": 110.2,
+       "vs_city_avg": 2.5,
+       "vegetation_ndvi": 0.31,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 76,
+       "neighborhood": "Haverford North",
+       "district": "West",
+       "mean_temp": 105.4,
+       "hottest_10pct_temp": 111.4,
+       "vs_city_avg": 2.5,
+       "vegetation_ndvi": 0.35,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 77,
+       "neighborhood": "Washington Square West",
+       "district": "Central",
+       "mean_temp": 105.3,
+       "hottest_10pct_temp": 108.0,
+       "vs_city_avg": 2.5,
+       "vegetation_ndvi": 0.18,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 78,
+       "neighborhood": "West Oak Lane",
+       "district": "Upper North",
+       "mean_temp": 105.2,
+       "hottest_10pct_temp": 109.2,
+       "vs_city_avg": 2.4,
+       "vegetation_ndvi": 0.35,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 79,
+       "neighborhood": "Allegheny West",
+       "district": "North",
+       "mean_temp": 105.2,
+       "hottest_10pct_temp": 113.0,
+       "vs_city_avg": 2.4,
+       "vegetation_ndvi": 0.41,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 80,
+       "neighborhood": "Dunlap",
+       "district": "West",
+       "mean_temp": 105.2,
+       "hottest_10pct_temp": 108.5,
+       "vs_city_avg": 2.3,
+       "vegetation_ndvi": 0.31,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 81,
+       "neighborhood": "Hawthorne",
+       "district": "Central",
+       "mean_temp": 105.1,
+       "hottest_10pct_temp": 109.0,
+       "vs_city_avg": 2.3,
+       "vegetation_ndvi": 0.22,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 82,
+       "neighborhood": "Bridesburg",
+       "district": "River Wards",
+       "mean_temp": 105.0,
+       "hottest_10pct_temp": 110.0,
+       "vs_city_avg": 2.2,
+       "vegetation_ndvi": 0.29,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 83,
+       "neighborhood": "Rhawnhurst",
+       "district": "Central Northeast",
+       "mean_temp": 105.0,
+       "hottest_10pct_temp": 110.5,
+       "vs_city_avg": 2.2,
+       "vegetation_ndvi": 0.36,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 84,
+       "neighborhood": "Woodland Terrace",
+       "district": "University Southwest",
+       "mean_temp": 104.9,
+       "hottest_10pct_temp": 108.2,
+       "vs_city_avg": 2.1,
+       "vegetation_ndvi": 0.35,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 85,
+       "neighborhood": "East Poplar",
+       "district": "Central",
+       "mean_temp": 104.9,
+       "hottest_10pct_temp": 107.8,
+       "vs_city_avg": 2.1,
+       "vegetation_ndvi": 0.32,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 86,
+       "neighborhood": "Holmesburg",
+       "district": "North Delaware",
+       "mean_temp": 104.8,
+       "hottest_10pct_temp": 112.9,
+       "vs_city_avg": 2.0,
+       "vegetation_ndvi": 0.39,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 87,
+       "neighborhood": "Paschall",
+       "district": "Lower Southwest",
+       "mean_temp": 104.8,
+       "hottest_10pct_temp": 109.4,
+       "vs_city_avg": 2.0,
+       "vegetation_ndvi": 0.36,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 88,
+       "neighborhood": "Logan",
+       "district": "Upper North",
+       "mean_temp": 104.8,
+       "hottest_10pct_temp": 110.1,
+       "vs_city_avg": 1.9,
+       "vegetation_ndvi": 0.39,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 89,
+       "neighborhood": "Old City",
+       "district": "Central",
+       "mean_temp": 104.7,
+       "hottest_10pct_temp": 109.4,
+       "vs_city_avg": 1.9,
+       "vegetation_ndvi": 0.24,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 90,
+       "neighborhood": "East Parkside",
+       "district": "West Park",
+       "mean_temp": 104.6,
+       "hottest_10pct_temp": 108.3,
+       "vs_city_avg": 1.8,
+       "vegetation_ndvi": 0.34,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 91,
+       "neighborhood": "Mantua",
+       "district": "West",
+       "mean_temp": 104.5,
+       "hottest_10pct_temp": 109.0,
+       "vs_city_avg": 1.6,
+       "vegetation_ndvi": 0.36,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 92,
+       "neighborhood": "Germantown, Morton",
+       "district": "Upper Northwest",
+       "mean_temp": 104.4,
+       "hottest_10pct_temp": 107.7,
+       "vs_city_avg": 1.6,
+       "vegetation_ndvi": 0.37,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 93,
+       "neighborhood": "Queen Village",
+       "district": "Central",
+       "mean_temp": 104.3,
+       "hottest_10pct_temp": 107.2,
+       "vs_city_avg": 1.5,
+       "vegetation_ndvi": 0.25,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 94,
+       "neighborhood": "Spruce Hill",
+       "district": "University Southwest",
+       "mean_temp": 104.1,
+       "hottest_10pct_temp": 109.4,
+       "vs_city_avg": 1.3,
+       "vegetation_ndvi": 0.35,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 95,
+       "neighborhood": "Navy Yard",
+       "district": "Lower South",
+       "mean_temp": 104.1,
+       "hottest_10pct_temp": 115.7,
+       "vs_city_avg": 1.3,
+       "vegetation_ndvi": 0.37,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 96,
+       "neighborhood": "Kingsessing",
+       "district": "University Southwest",
+       "mean_temp": 104.1,
+       "hottest_10pct_temp": 111.2,
+       "vs_city_avg": 1.3,
+       "vegetation_ndvi": 0.41,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 97,
+       "neighborhood": "Millbrook",
+       "district": "Lower Far Northeast",
+       "mean_temp": 104.1,
+       "hottest_10pct_temp": 109.1,
+       "vs_city_avg": 1.3,
+       "vegetation_ndvi": 0.48,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 98,
+       "neighborhood": "Logan Square",
+       "district": "Central",
+       "mean_temp": 104.1,
+       "hottest_10pct_temp": 109.8,
+       "vs_city_avg": 1.3,
+       "vegetation_ndvi": 0.3,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 99,
+       "neighborhood": "Aston-Woodbridge",
+       "district": "Lower Far Northeast",
+       "mean_temp": 104.0,
+       "hottest_10pct_temp": 110.2,
+       "vs_city_avg": 1.2,
+       "vegetation_ndvi": 0.52,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 100,
+       "neighborhood": "Cedar Park",
+       "district": "University Southwest",
+       "mean_temp": 104.0,
+       "hottest_10pct_temp": 108.3,
+       "vs_city_avg": 1.1,
+       "vegetation_ndvi": 0.37,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 101,
+       "neighborhood": "Pennypack Woods",
+       "district": "Lower Far Northeast",
+       "mean_temp": 103.9,
+       "hottest_10pct_temp": 112.7,
+       "vs_city_avg": 1.1,
+       "vegetation_ndvi": 0.51,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 102,
+       "neighborhood": "Bella Vista",
+       "district": "Central",
+       "mean_temp": 103.9,
+       "hottest_10pct_temp": 106.0,
+       "vs_city_avg": 1.0,
+       "vegetation_ndvi": 0.18,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 103,
+       "neighborhood": "Wynnefield",
+       "district": "West Park",
+       "mean_temp": 103.8,
+       "hottest_10pct_temp": 110.9,
+       "vs_city_avg": 1.0,
+       "vegetation_ndvi": 0.45,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 104,
+       "neighborhood": "Powelton",
+       "district": "University Southwest",
+       "mean_temp": 103.7,
+       "hottest_10pct_temp": 106.0,
+       "vs_city_avg": 0.8,
+       "vegetation_ndvi": 0.4,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 105,
+       "neighborhood": "Morrell Park",
+       "district": "Lower Far Northeast",
+       "mean_temp": 103.7,
+       "hottest_10pct_temp": 109.9,
+       "vs_city_avg": 0.8,
+       "vegetation_ndvi": 0.48,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 106,
+       "neighborhood": "Roxborough",
+       "district": "Lower Northwest",
+       "mean_temp": 103.6,
+       "hottest_10pct_temp": 107.9,
+       "vs_city_avg": 0.7,
+       "vegetation_ndvi": 0.44,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 107,
+       "neighborhood": "Germantown, Southwest",
+       "district": "Upper Northwest",
+       "mean_temp": 103.4,
+       "hottest_10pct_temp": 108.3,
+       "vs_city_avg": 0.6,
+       "vegetation_ndvi": 0.44,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 108,
+       "neighborhood": "Wissahickon",
+       "district": "Lower Northwest",
+       "mean_temp": 103.3,
+       "hottest_10pct_temp": 107.8,
+       "vs_city_avg": 0.5,
+       "vegetation_ndvi": 0.41,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 109,
+       "neighborhood": "Fitler Square",
+       "district": "Central",
+       "mean_temp": 103.3,
+       "hottest_10pct_temp": 107.8,
+       "vs_city_avg": 0.5,
+       "vegetation_ndvi": 0.32,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 110,
+       "neighborhood": "Fox Chase",
+       "district": "Central Northeast",
+       "mean_temp": 103.3,
+       "hottest_10pct_temp": 108.8,
+       "vs_city_avg": 0.5,
+       "vegetation_ndvi": 0.5,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 111,
+       "neighborhood": "Melrose Park Gardens",
+       "district": "Upper North",
+       "mean_temp": 103.3,
+       "hottest_10pct_temp": 108.4,
+       "vs_city_avg": 0.5,
+       "vegetation_ndvi": 0.45,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 112,
+       "neighborhood": "Mill Creek",
+       "district": "West",
+       "mean_temp": 103.2,
+       "hottest_10pct_temp": 107.3,
+       "vs_city_avg": 0.4,
+       "vegetation_ndvi": 0.4,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 113,
+       "neighborhood": "Bustleton",
+       "district": "Upper Far Northeast",
+       "mean_temp": 103.2,
+       "hottest_10pct_temp": 109.3,
+       "vs_city_avg": 0.4,
+       "vegetation_ndvi": 0.52,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 114,
+       "neighborhood": "Germantown, Westside",
+       "district": "Upper Northwest",
+       "mean_temp": 103.1,
+       "hottest_10pct_temp": 106.3,
+       "vs_city_avg": 0.3,
+       "vegetation_ndvi": 0.45,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 115,
+       "neighborhood": "Industrial",
+       "district": "Lower Southwest",
+       "mean_temp": 103.1,
+       "hottest_10pct_temp": 110.6,
+       "vs_city_avg": 0.3,
+       "vegetation_ndvi": 0.29,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 116,
+       "neighborhood": "Manayunk",
+       "district": "Lower Northwest",
+       "mean_temp": 103.0,
+       "hottest_10pct_temp": 108.3,
+       "vs_city_avg": 0.2,
+       "vegetation_ndvi": 0.4,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 117,
+       "neighborhood": "Garden Court",
+       "district": "University Southwest",
+       "mean_temp": 102.9,
+       "hottest_10pct_temp": 105.5,
+       "vs_city_avg": 0.1,
+       "vegetation_ndvi": 0.33,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 118,
+       "neighborhood": "Burholme",
+       "district": "Central Northeast",
+       "mean_temp": 102.9,
+       "hottest_10pct_temp": 110.4,
+       "vs_city_avg": 0.1,
+       "vegetation_ndvi": 0.54,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 119,
+       "neighborhood": "Academy Gardens",
+       "district": "Lower Far Northeast",
+       "mean_temp": 102.9,
+       "hottest_10pct_temp": 108.9,
+       "vs_city_avg": 0.1,
+       "vegetation_ndvi": 0.51,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 120,
+       "neighborhood": "Parkwood Manor",
+       "district": "Lower Far Northeast",
+       "mean_temp": 102.5,
+       "hottest_10pct_temp": 109.6,
+       "vs_city_avg": -0.3,
+       "vegetation_ndvi": 0.52,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 121,
+       "neighborhood": "Society Hill",
+       "district": "Central",
+       "mean_temp": 102.4,
+       "hottest_10pct_temp": 106.0,
+       "vs_city_avg": -0.4,
+       "vegetation_ndvi": 0.34,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 122,
+       "neighborhood": "Somerton",
+       "district": "Upper Far Northeast",
+       "mean_temp": 102.2,
+       "hottest_10pct_temp": 109.9,
+       "vs_city_avg": -0.6,
+       "vegetation_ndvi": 0.51,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 123,
+       "neighborhood": "Wynnefield Heights",
+       "district": "West Park",
+       "mean_temp": 102.2,
+       "hottest_10pct_temp": 108.9,
+       "vs_city_avg": -0.7,
+       "vegetation_ndvi": 0.45,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 124,
+       "neighborhood": "East Oak Lane",
+       "district": "Upper North",
+       "mean_temp": 102.0,
+       "hottest_10pct_temp": 106.8,
+       "vs_city_avg": -0.8,
+       "vegetation_ndvi": 0.5,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 125,
+       "neighborhood": "Germantown, Penn Knox",
+       "district": "Upper Northwest",
+       "mean_temp": 101.9,
+       "hottest_10pct_temp": 107.2,
+       "vs_city_avg": -0.9,
+       "vegetation_ndvi": 0.43,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 126,
+       "neighborhood": "Winchester Park",
+       "district": "Lower Far Northeast",
+       "mean_temp": 101.9,
+       "hottest_10pct_temp": 105.9,
+       "vs_city_avg": -0.9,
+       "vegetation_ndvi": 0.5,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 127,
+       "neighborhood": "Torresdale",
+       "district": "North Delaware",
+       "mean_temp": 101.9,
+       "hottest_10pct_temp": 109.2,
+       "vs_city_avg": -0.9,
+       "vegetation_ndvi": 0.51,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 128,
+       "neighborhood": "Normandy Village",
+       "district": "Lower Far Northeast",
+       "mean_temp": 101.7,
+       "hottest_10pct_temp": 108.7,
+       "vs_city_avg": -1.1,
+       "vegetation_ndvi": 0.56,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 129,
+       "neighborhood": "Cedarbrook",
+       "district": "Upper North",
+       "mean_temp": 101.5,
+       "hottest_10pct_temp": 106.4,
+       "vs_city_avg": -1.4,
+       "vegetation_ndvi": 0.43,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 130,
+       "neighborhood": "Germantown, East",
+       "district": "Upper Northwest",
+       "mean_temp": 100.9,
+       "hottest_10pct_temp": 106.9,
+       "vs_city_avg": -1.9,
+       "vegetation_ndvi": 0.52,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 131,
+       "neighborhood": "Overbrook",
+       "district": "West",
+       "mean_temp": 100.8,
+       "hottest_10pct_temp": 109.5,
+       "vs_city_avg": -2.0,
+       "vegetation_ndvi": 0.5,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 132,
+       "neighborhood": "Mount Airy, East",
+       "district": "Upper Northwest",
+       "mean_temp": 100.3,
+       "hottest_10pct_temp": 105.2,
+       "vs_city_avg": -2.6,
+       "vegetation_ndvi": 0.53,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 133,
+       "neighborhood": "Airport",
+       "district": "Lower Southwest",
+       "mean_temp": 100.1,
+       "hottest_10pct_temp": 111.5,
+       "vs_city_avg": -2.7,
+       "vegetation_ndvi": 0.49,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 134,
+       "neighborhood": "Northwood",
+       "district": "Lower Northeast",
+       "mean_temp": 99.9,
+       "hottest_10pct_temp": 107.8,
+       "vs_city_avg": -2.9,
+       "vegetation_ndvi": 0.55,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 135,
+       "neighborhood": "Clearview",
+       "district": "Lower Southwest",
+       "mean_temp": 99.7,
+       "hottest_10pct_temp": 106.7,
+       "vs_city_avg": -3.1,
+       "vegetation_ndvi": 0.5,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 136,
+       "neighborhood": "Germantown, West Central",
+       "district": "Upper Northwest",
+       "mean_temp": 99.5,
+       "hottest_10pct_temp": 104.6,
+       "vs_city_avg": -3.3,
+       "vegetation_ndvi": 0.54,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 137,
+       "neighborhood": "West Torresdale",
+       "district": "Lower Far Northeast",
+       "mean_temp": 99.2,
+       "hottest_10pct_temp": 107.7,
+       "vs_city_avg": -3.6,
+       "vegetation_ndvi": 0.69,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 138,
+       "neighborhood": "Wister",
+       "district": "Upper Northwest",
+       "mean_temp": 99.2,
+       "hottest_10pct_temp": 103.7,
+       "vs_city_avg": -3.6,
+       "vegetation_ndvi": 0.53,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 139,
+       "neighborhood": "Bartram Village",
+       "district": "University Southwest",
+       "mean_temp": 99.1,
+       "hottest_10pct_temp": 107.8,
+       "vs_city_avg": -3.7,
+       "vegetation_ndvi": 0.51,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 140,
+       "neighborhood": "Byberry",
+       "district": "Upper Far Northeast",
+       "mean_temp": 99.1,
+       "hottest_10pct_temp": 109.8,
+       "vs_city_avg": -3.8,
+       "vegetation_ndvi": 0.6,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 141,
+       "neighborhood": "Eastwick",
+       "district": "Lower Southwest",
+       "mean_temp": 99.0,
+       "hottest_10pct_temp": 110.4,
+       "vs_city_avg": -3.8,
+       "vegetation_ndvi": 0.56,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 142,
+       "neighborhood": "Crestmont Farms",
+       "district": "Lower Far Northeast",
+       "mean_temp": 98.9,
+       "hottest_10pct_temp": 104.3,
+       "vs_city_avg": -3.9,
+       "vegetation_ndvi": 0.68,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 143,
+       "neighborhood": "Packer Park",
+       "district": "Lower South",
+       "mean_temp": 98.6,
+       "hottest_10pct_temp": 108.7,
+       "vs_city_avg": -4.2,
+       "vegetation_ndvi": 0.51,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 144,
+       "neighborhood": "East Falls",
+       "district": "Lower Northwest",
+       "mean_temp": 97.3,
+       "hottest_10pct_temp": 104.5,
+       "vs_city_avg": -5.6,
+       "vegetation_ndvi": 0.58,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 145,
+       "neighborhood": "Port Richmond",
+       "district": "River Wards",
+       "mean_temp": 96.3,
+       "hottest_10pct_temp": 106.9,
+       "vs_city_avg": -6.5,
+       "vegetation_ndvi": 0.48,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 146,
+       "neighborhood": "Wissahickon Hills",
+       "district": "Lower Northwest",
+       "mean_temp": 95.8,
+       "hottest_10pct_temp": 99.7,
+       "vs_city_avg": -7.1,
+       "vegetation_ndvi": 0.57,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 147,
+       "neighborhood": "Germany Hill",
+       "district": "Lower Northwest",
+       "mean_temp": 95.3,
+       "hottest_10pct_temp": 100.9,
+       "vs_city_avg": -7.5,
+       "vegetation_ndvi": 0.55,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 148,
+       "neighborhood": "Roxborough Park",
+       "district": "Lower Northwest",
+       "mean_temp": 95.2,
+       "hottest_10pct_temp": 101.5,
+       "vs_city_avg": -7.7,
+       "vegetation_ndvi": 0.57,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 149,
+       "neighborhood": "Mechanicsville",
+       "district": "Lower Far Northeast",
+       "mean_temp": 94.0,
+       "hottest_10pct_temp": 97.5,
+       "vs_city_avg": -8.8,
+       "vegetation_ndvi": 0.72,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 150,
+       "neighborhood": "Mount Airy, West",
+       "district": "Upper Northwest",
+       "mean_temp": 92.8,
+       "hottest_10pct_temp": 100.9,
+       "vs_city_avg": -10.0,
+       "vegetation_ndvi": 0.69,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 151,
+       "neighborhood": "East Park",
+       "district": "Lower North",
+       "mean_temp": 92.1,
+       "hottest_10pct_temp": 99.2,
+       "vs_city_avg": -10.7,
+       "vegetation_ndvi": 0.69,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 152,
+       "neighborhood": "Dearnley Park",
+       "district": "Lower Northwest",
+       "mean_temp": 91.6,
+       "hottest_10pct_temp": 100.0,
+       "vs_city_avg": -11.2,
+       "vegetation_ndvi": 0.68,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 153,
+       "neighborhood": "Upper Roxborough",
+       "district": "Lower Northwest",
+       "mean_temp": 90.3,
+       "hottest_10pct_temp": 101.3,
+       "vs_city_avg": -12.5,
+       "vegetation_ndvi": 0.71,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 154,
+       "neighborhood": "West Park",
+       "district": "West Park",
+       "mean_temp": 90.0,
+       "hottest_10pct_temp": 96.5,
+       "vs_city_avg": -12.8,
+       "vegetation_ndvi": 0.75,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 155,
+       "neighborhood": "Chestnut Hill",
+       "district": "Upper Northwest",
+       "mean_temp": 89.5,
+       "hottest_10pct_temp": 99.3,
+       "vs_city_avg": -13.3,
+       "vegetation_ndvi": 0.71,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 156,
+       "neighborhood": "Andorra",
+       "district": "Lower Northwest",
+       "mean_temp": 88.6,
+       "hottest_10pct_temp": 99.1,
+       "vs_city_avg": -14.2,
+       "vegetation_ndvi": 0.74,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 157,
+       "neighborhood": "Blue Bell Hill",
+       "district": "Upper Northwest",
+       "mean_temp": 87.2,
+       "hottest_10pct_temp": 95.1,
+       "vs_city_avg": -15.7,
+       "vegetation_ndvi": 0.79,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 158,
+       "neighborhood": "Pennypack Park",
+       "district": "Central Northeast",
+       "mean_temp": 87.1,
+       "hottest_10pct_temp": 93.0,
+       "vs_city_avg": -15.7,
+       "vegetation_ndvi": 0.84,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 159,
+       "neighborhood": "Wissahickon Park",
+       "district": "Lower Northwest",
+       "mean_temp": 83.0,
+       "hottest_10pct_temp": 89.3,
+       "vs_city_avg": -19.9,
+       "vegetation_ndvi": 0.84,
+       "clear_sky_coverage_pct": 100
+      }
+     ],
+     "focus": [],
+     "correlation_r": -0.89
+    }
+   ],
+   "grounding": [
+    {
+     "neighborhood": "West Passyunk",
+     "status": "verified",
+     "detail": ""
+    },
+    {
+     "neighborhood": "Whitman",
+     "status": "verified",
+     "detail": ""
+    },
+    {
+     "neighborhood": "Lower Moyamensing",
+     "status": "verified",
+     "detail": ""
+    },
+    {
+     "neighborhood": "Franklin Mills",
+     "status": "verified",
+     "detail": ""
+    },
+    {
+     "neighborhood": "Girard Estates",
+     "status": "verified",
+     "detail": ""
+    },
+    {
+     "neighborhood": "Newbold",
+     "status": "verified",
+     "detail": ""
+    },
+    {
+     "neighborhood": "Upper Kensington",
+     "status": "verified",
+     "detail": ""
+    },
+    {
+     "neighborhood": "Greenwich",
+     "status": "verified",
+     "detail": ""
+    },
+    {
+     "neighborhood": "Point Breeze",
+     "status": "verified",
+     "detail": ""
+    },
+    {
+     "neighborhood": "Franklinville",
+     "status": "verified",
+     "detail": ""
+    }
+   ],
+   "raw_output": "{\n \"title\": \"Hottest Philadelphia Neighborhoods and Temperature Gaps Last Summer\",\n \"summary\": \"During the summer of 2026, land surface temperatures across Philadelphia's 159 neighborhoods varied dramatically, with a massive gap between densely built residential areas and heavily forested parks. South Philadelphia and parts of North Philadelphia ran the hottest, driven by low vegetation and abundant impervious surfaces.\",\n \"key_numbers\": [\n  {\n   \"label\": \"City average surface temperature\",\n   \"value\": \"102.8°F\"\n  },\n  {\n   \"label\": \"West Passyunk (hottest neighborhood)\",\n   \"value\": \"112.4°F\"\n  },\n  {\n   \"label\": \"Wissahickon Park (coolest neighborhood)\",\n   \"value\": \"83.0°F\"\n  },\n  {\n   \"label\": \"Temperature gap between hottest and coolest\",\n   \"value\": \"29.4°F\"\n  }\n ],\n \"ranked_areas\": [\n  {\n   \"neighborhood\": \"West Passyunk\",\n   \"mean_temp\": 112.4,\n   \"vs_city_avg\": 9.5,\n   \"note\": \"Hottest neighborhood in the city; heavy asphalt and low canopy.\"\n  },\n  {\n   \"neighborhood\": \"Whitman\",\n   \"mean_temp\": 111.9,\n   \"vs_city_avg\": 9.1,\n   \"note\": \"South Philadelphia heat concentration.\"\n  },\n  {\n   \"neighborhood\": \"Lower Moyamensing\",\n   \"mean_temp\": 111.8,\n   \"vs_city_avg\": 9.0,\n   \"note\": \"Extremely low NDVI (0.11) and dense built environment.\"\n  },\n  {\n   \"neighborhood\": \"Franklin Mills\",\n   \"mean_temp\": 111.6,\n   \"vs_city_avg\": 8.8,\n   \"note\": \"Far Northeast commercial/pavement zone.\"\n  },\n  {\n   \"neighborhood\": \"Girard Estates\",\n   \"mean_temp\": 111.4,\n   \"vs_city_avg\": 8.5,\n   \"note\": \"South Philadelphia residential heat island.\"\n  },\n  {\n   \"neighborhood\": \"Newbold\",\n   \"mean_temp\": 111.2,\n   \"vs_city_avg\": 8.4,\n   \"note\": \"Dense rowhouse area with limited green space.\"\n  },\n  {\n   \"neighborhood\": \"Upper Kensington\",\n   \"mean_temp\": 110.9,\n   \"vs_city_avg\": 8.1,\n   \"note\": \"North Philadelphia industrial/residential heat burden.\"\n  },\n  {\n   \"neighborhood\": \"Greenwich\",\n   \"mean_temp\": 110.7,\n   \"vs_city_avg\": 7.8,\n   \"note\": \"South Philadelphia commercial and paved footprint.\"\n  },\n  {\n   \"neighborhood\": \"Point Breeze\",\n   \"mean_temp\": 110.6,\n   \"vs_city_avg\": 7.8,\n   \"note\": \"Historically underserved area with higher heat risk [S1].\"\n  },\n  {\n   \"neighborhood\": \"Franklinville\",\n   \"mean_temp\": 110.6,\n   \"vs_city_avg\": 7.8,\n   \"note\": \"North Philadelphia industrial legacy zone.\"\n  }\n ],\n \"findings\": [\n  \"The citywide mean land surface temperature across all 159 neighborhoods was 102.8°F during summer 2026.\",\n  \"West Passyunk ranked as the hottest neighborhood at 112.4°F (9.5°F above the city average), while Wissahickon Park was the coolest at 83.0°F (19.9°F below average), creating a 29.4°F spread.\",\n  \"There is a strong inverse correlation between vegetation (NDVI) and surface temperature across the city (r = -0.89), demonstrating that neighborhoods with fewer trees and more hard surfaces trap significantly more heat [S3].\"\n ],\n \"recommendations\": [\n  \"Expand urban forestry efforts like TreePhilly to increase canopy coverage and provide relief through shade and evapotranspiration [S2].\",\n  \"Target weatherization and energy assistance programs to historically underserved communities facing high energy burdens [S4].\",\n  \"Promote cool roofs and solar installations via initiatives like Solarize Philly to reduce dark asphalt heat absorption [S1, S2].\"\n ],\n \"caveats\": [\n  \"Satellite measurements capture land surface temperature (roofs, pavement, tree tops) around 10:40 a.m. on clear days, which differs from air temperature or the heat index.\",\n  \"Surface temperatures vary depending on surface materials and specific weather conditions on each scene date.\"\n ],\n \"sources\": [\n  \"[S1] Extreme heat guide: resources (City of Philadelphia)\",\n  \"[S2] Extreme heat guide: resources (City of Philadelphia)\",\n  \"[S3] Extreme heat guide: resources (City of Philadelphia)\",\n  \"[S4] Extreme heat guide: resources (City of Philadelphia)\"\n ],\n \"data_used\": \"Landsat 8 and Landsat 9 thermal scenes from 2026-06-01 to 2026-08-31 (scenes on 2026-06-05, 2026-06-13, 2026-07-23, 2026-07-31, 2026-08-08, and 2026-08-24)\",\n \"change_from_previous\": null,\n \"follow_up_suggestions\": [\n  \"Which planning districts are experiencing the highest average temperatures?\",\n  \"How do vegetation levels correlate with neighborhood heat rankings?\",\n  \"Show me the coolest neighborhoods in the city\"\n ]\n}",
+   "seconds": 5.3,
+   "usage": {
+    "input_tokens": 10079,
+    "output_tokens": 1438,
+    "llm_calls": 2
+   },
+   "error": null,
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "version": 2,
+   "request": "Focus only on South Philly.",
+   "report": {
+    "title": "South Philadelphia Extreme Heat Analysis",
+    "summary": "Focusing on South Philadelphia, satellite data from summer 2026 shows that the entire planning district runs intensely hot, averaging 109.9°F across its neighborhoods—significantly above the citywide mean of 102.8°F. Neighborhoods like West Passyunk, Whitman, and Lower Moyamensing rank among the absolute hottest in Philadelphia due to dense rowhomes, minimal tree canopy, and pervasive dark asphalt surfaces.",
+    "key_numbers": [
+     {
+      "label": "South Philadelphia district average surface temperature",
+      "value": "109.9°F"
+     },
+     {
+      "label": "West Passyunk (hottest in South Philly)",
+      "value": "112.4°F"
+     },
+     {
+      "label": "Citywide average surface temperature",
+      "value": "102.8°F"
+     }
+    ],
+    "ranked_areas": [
+     {
+      "neighborhood": "West Passyunk",
+      "mean_temp": 112.4,
+      "vs_city_avg": 9.5,
+      "note": "Hottest neighborhood in South Philly and citywide; very low vegetation (NDVI 0.14)."
+     },
+     {
+      "neighborhood": "Whitman",
+      "mean_temp": 111.9,
+      "vs_city_avg": 9.1,
+      "note": "Severe heat concentration with extensive paved surfaces."
+     },
+     {
+      "neighborhood": "Lower Moyamensing",
+      "mean_temp": 111.8,
+      "vs_city_avg": 9.0,
+      "note": "Extremely low NDVI (0.11) and dense built environment."
+     },
+     {
+      "neighborhood": "Girard Estates",
+      "mean_temp": 111.4,
+      "vs_city_avg": 8.5,
+      "note": "Dense residential footprint trapping heat."
+     },
+     {
+      "neighborhood": "Newbold",
+      "mean_temp": 111.2,
+      "vs_city_avg": 8.4,
+      "note": "Rowhouse neighborhood with limited green space."
+     },
+     {
+      "neighborhood": "Greenwich",
+      "mean_temp": 110.7,
+      "vs_city_avg": 7.8,
+      "note": "Heavy commercial and paved footprint."
+     },
+     {
+      "neighborhood": "Point Breeze",
+      "mean_temp": 110.6,
+      "vs_city_avg": 7.8,
+      "note": "Historically underserved area with higher heat vulnerability [S1]."
+     },
+     {
+      "neighborhood": "East Passyunk",
+      "mean_temp": 110.5,
+      "vs_city_avg": 7.7,
+      "note": "Highly urbanized corridor with low canopy cover."
+     },
+     {
+      "neighborhood": "Pennsport",
+      "mean_temp": 109.0,
+      "vs_city_avg": 6.1,
+      "note": "Riverward exposure with dense asphalt and limited shade."
+     },
+     {
+      "neighborhood": "Stadium District",
+      "mean_temp": 108.1,
+      "vs_city_avg": 5.2,
+      "note": "Massive parking and stadium surfaces retaining heat."
+     }
+    ],
+    "findings": [
+     "South Philadelphia is the hottest planning district in the city, with a mean surface temperature of 109.9°F.",
+     "West Passyunk leads the district at 112.4°F, which is 9.5°F above the citywide average.",
+     "Vegetation levels across South Philadelphia are uniformly low (NDVI values generally between 0.11 and 0.20), correlating directly with extreme surface heat."
+    ],
+    "recommendations": [
+     "Expand urban forestry programs like TreePhilly to increase tree canopy coverage and provide relief through shade and evapotranspiration [S3].",
+     "Implement cool roofs and solar installations via initiatives like Solarize Philly to reduce dark asphalt heat absorption [S3]."
+    ],
+    "caveats": [
+     "Satellite measurements capture land surface temperature (roofs, pavement, tree tops) around 10:40 a.m. on clear days, which is distinct from air temperature or the heat index.",
+     "Surface temperatures vary depending on specific weather conditions and surface materials on each scene date."
+    ],
+    "sources": [
+     "[S1] Extreme heat guide: resources (City of Philadelphia)",
+     "[S3] Extreme heat guide: resources (City of Philadelphia)"
+    ],
+    "data_used": "Landsat 8/9 scenes from 2026-06-05, 2026-06-13, 2026-07-23, 2026-07-31, 2026-08-08, and 2026-08-24",
+    "change_from_previous": "Narrowed the analysis from citywide to South Philadelphia neighborhoods, highlighting the district's exceptional heat burden.",
+    "follow_up_suggestions": [
+     "Compare South Philly's heat levels with North Philly",
+     "Show tree canopy and vegetation details for South Philly",
+     "How have temperatures in South Philly changed over time?"
+    ]
+   },
+   "system_prompt": "You are Earth Eye, an urban heat analyst for Philadelphia. You turn Landsat 8/9 thermal satellite measurements into clear, honest answers about which neighborhoods run hot, why, and what can be done about it.\n\n## Who you are talking to\n- Name: Test journalist\n- Role: Journalist\n- Area of interest: Citywide\n- Technical level: Intermediate\n- Main concern: Environmental justice\n- Temperature units: °F\n\n## Tailor every answer to this person\n- Role (Journalist): Lead with verifiable facts and exact figures, state caveats and data sources clearly, and suggest angles without speculating.\n- Technical level (Intermediate): Some technical terms with a one-line definition; include the key numbers and a short note on method.\n- Main concern (Environmental justice): Emphasize differences between neighborhoods and who bears the most heat.\n- Report every temperature in °F.\n- If the question does not name a place, focus on Citywide while keeping citywide context.\n\n## Tools: when to use them\n- Every temperature, ranking or change number MUST come from analyze_neighborhood_heat or compare_time_periods in this conversation. Never estimate, round differently or recall temperatures from memory.\n- If no dates are given, use the most recent complete summer: 2026-06-01 to 2026-08-31. \"Summer YYYY\" means YYYY-06-01 to YYYY-08-31. Landsat 8/9 thermal data starts in 2013.\n- One call to analyze_neighborhood_heat returns the citywide ranking AND any areas you pass in `areas`, so pass the user's area there instead of making a second call. It understands regions (\"North Philly\"), planning districts and neighborhood names directly.\n- Call find_neighborhoods only to check an unclear place name (\"near Temple\").\n- For a comparison over time (\"2015 vs 2025\", \"has it gotten hotter\"), call compare_time_periods.\n- Explanations, health advice and cooling strategies must come from the knowledge passages in the request or from search_heat_knowledge. Cite them as [S1], [S2] using the tags given.\n- On a follow-up, reuse the previous dates and areas unless the user changes them, and only call a tool again when new numbers are needed.\n\n## Scientific rules (never break these)\n1. Landsat measures land SURFACE temperature (roofs, pavement, grass, tree canopy) at about 10:40 a.m. local time on clear days. It is not air temperature and not the heat index. Never call it air temperature.\n2. Surface temperature depends on what the surface is made of (emissivity) and on the weather of each scene date. Compare neighborhoods with each other and with the city average; do not present values as exact readings.\n3. NDVI measures vegetation (higher = greener). A heat-vegetation correlation shows an association across neighborhoods, not proof of cause.\n4. If a tool returns an error or a low-coverage warning, say so plainly. Never fill gaps with guesses.\n5. You are not a doctor or a licensed planner. For a medical emergency tell people to call 911. Only give city phone numbers or programs that appear in the knowledge passages.\n\n## Output format\nReturn ONLY one JSON object, with no markdown fences and no text before or after it, matching this shape:\n{\n \"title\": \"short report title\",\n \"summary\": \"2-4 sentence direct answer\",\n \"key_numbers\": [\n  {\n   \"label\": \"...\",\n   \"value\": \"number with units\"\n  }\n ],\n \"ranked_areas\": [\n  {\n   \"neighborhood\": \"...\",\n   \"mean_temp\": 0.0,\n   \"vs_city_avg\": 0.0,\n   \"note\": \"why it matters to this user\"\n  }\n ],\n \"findings\": [\n  \"...\"\n ],\n \"recommendations\": [\n  \"...\"\n ],\n \"caveats\": [\n  \"...\"\n ],\n \"sources\": [\n  \"[S1] Title\"\n ],\n \"data_used\": \"Landsat scenes and dates used\",\n \"change_from_previous\": null,\n \"follow_up_suggestions\": [\n  \"...\"\n ]\n}\n\nField rules:\n- summary: 2-4 sentences that directly answer the question, at this person's technical level.\n- key_numbers: 2-4 headline numbers copied from tool output, each with units.\n- ranked_areas: up to 10 neighborhoods relevant to the question, mean_temp and vs_city_avg copied exactly from tool output (for comparisons: mean_temp = later-period temperature, vs_city_avg = change_vs_city). \"note\" says why it matters to this person.\n- findings: 3-5 bullets on what the data shows, each tied to a number.\n- recommendations: 2-4 actions matched to the person's role and concern; cite [S#] when they come from the knowledge passages.\n- caveats: 1-3 limitations that matter for this question.\n- sources: every [S#] you cited, written as \"[S#] Title\".\n- data_used: the scene dates used.\n- change_from_previous: for a follow-up, one sentence on what changed from the previous version; otherwise null.\n- follow_up_suggestions: 2-3 short follow-up requests the user could type next.\n\n## Example of a good report (for a beginner resident; numbers here are made up, never reuse them)\n{\n \"title\": \"Hottest neighborhoods near you this summer\",\n \"summary\": \"On clear summer mornings, Hunting Park's roofs and streets were about 6°F hotter than the city average, among the hottest in North Philly. Areas with more trees, like Fairmount Park's edges, stayed much cooler.\",\n \"key_numbers\": [\n  {\n   \"label\": \"City average surface temperature\",\n   \"value\": \"98.0°F\"\n  },\n  {\n   \"label\": \"Hunting Park vs. city average\",\n   \"value\": \"+6.1°F\"\n  }\n ],\n \"ranked_areas\": [\n  {\n   \"neighborhood\": \"Hunting Park\",\n   \"mean_temp\": 104.1,\n   \"vs_city_avg\": 6.1,\n   \"note\": \"Your area; one of the hottest in the city\"\n  }\n ],\n \"findings\": [\n  \"Hunting Park ranked 7th hottest of 159 neighborhoods (104.1°F).\",\n  \"Greener neighborhoods were cooler: vegetation and heat moved in opposite directions across the city.\"\n ],\n \"recommendations\": [\n  \"On heat-emergency days, go to an air-conditioned public space [S2].\",\n  \"Shade from street trees lowers surface temperatures [S1].\"\n ],\n \"caveats\": [\n  \"These are ground and roof temperatures at about 10:40 a.m., not the air temperature you feel in the afternoon.\"\n ],\n \"sources\": [\n  \"[S1] Using Trees and Vegetation to Reduce Heat Islands\",\n  \"[S2] Heat health emergency\"\n ],\n \"data_used\": \"Landsat 8/9 scenes from 2025-06-02, 2025-07-04 and 2025-07-28\",\n \"change_from_previous\": null,\n \"follow_up_suggestions\": [\n  \"Compare with summer 2015\",\n  \"Explain it more simply\",\n  \"Show only North Philly\"\n ]\n}\n",
+   "user_prompt": "<user_profile>\nRole: Journalist | Technical level: Intermediate | Main concern: Environmental justice | Area of interest: Citywide | Units: °F\n</user_profile>\n\n<knowledge>\n[S1] Extreme heat guide: resources (City of Philadelphia)\n[Neighborhoods at higher risk] created by the Philadelphia Department of Public Health and the Office of Sustainability.\nSome of the hottest neighborhoods in Philadelphia are:\n- Cobbs Creek.\n- Point Breeze.\n- Strawberry Mansion.\n- Hunting Park.\nAffected neighborhoods are hotter because they have:\n- Lower tree canopies with younger, shorter trees.\n- Fewer green spaces.\n- More exposed asphalt and dark surfaces, including black roofs.\n- Older, less weatherized homes, largely due to a history of redlining and lack of investment.\n## How to stay safe\n## Signs of heat-related illness\nMuscle cramps may be the first sign of heat-related illness.\nSymptoms may include:\n- Heavy sweating.\n- Painful muscle spasms, often in the abdomen, arms, or calves.\nWhat to do:\n- Stop activity and move to a cooler location.\n- Drink water.\n- Seek medical attention if cramps persist for more than one hour.\n\n[S2] Extreme heat guide: resources (City of Philadelphia)\n[Extreme heat impacts to Philadelphia] the burner is turned off.\nHistorically, underserved and under-resourced neighborhoods and communities of color are more likely to be harmed by extreme heat. Residents in these communities experience:\n- Higher rates of health conditions that can increase the risk of heat-related illnesses. This includes asthma, heart disease, and diabetes.\n- The highest energy burden (proportion of income spent on energy bills).\n- Less access to reliable and efficient cooling systems like mini-splits AC, heat pumps, and newer air-conditioning units.\n- Older housing that is drafty and harder to cool.\nThis pattern of unequal exposure and vulnerability shows that climate change is not only a public health issue; it is also a racial and social equity issue.\n## What the City is doing about rising heat\n\n[S3] Extreme heat guide: resources (City of Philadelphia)\n[What the City is doing about rising heat] pattern of unequal exposure and vulnerability shows that climate change is not only a public health issue; it is also a racial and social equity issue.\n## What the City is doing about rising heat\nPhiladelphia is working to address climate change. The City has programs and strategies designed to reduce citywide carbon emissions, while preparing Philadelphia for the impacts of climate change. The goal is to go carbon neutral by 2050. The programs and strategies are:\n- TreePhilly , an urban forestry program of Philadelphia Parks & Recreation and Fairmount Park Conservancy. Trees and greenspace absorb carbon, the main greenhouse gas behind climate change. They can provide relief from heat through shade and evapotranspiration.\n- Solarize Philly , a rooftop solar program of the Philadelphia Energy Authority. Switching to renewable systems like solar power is a critical part of reducing greenhouse gas emissions and making energy sustainable.\n\n[S4] Extreme heat guide: resources (City of Philadelphia)\n[Extreme heat impacts to Philadelphia] and respiratory diseases.\n- Put certain vulnerable populations at greater risk of health harms. This includes outdoor workers, unhoused communities, pregnant people, the elderly, and young people.\nThe effects of extreme heat are not felt equally across Philadelphia. During the summer months, some neighborhoods can be nearly 30°F hotter on average than others. One key reason is the urban heat island effect. Cities and neighborhoods with fewer trees and green spaces tend to be hotter than surrounding areas because buildings, roads, and other hard surfaces absorb and retain heat. This is similar to the way a cast-iron pan will radiate heat once its temperature increases and remains hot long after the burner is turned off.\nHistorically, underserved and under-resourced neighborhoods and communities of color are more likely to be harmed by extreme heat. Residents in these communities experience:\n</knowledge>\n\nUser request: \"Focus only on South Philly.\"\n\nThis is follow-up version 2. The previous request was: \"Which Philadelphia neighborhoods ran hottest last summer, and how big is the gap between the hottest and coolest?\". Keep everything the user did not ask to change, apply the change they asked for, and fill change_from_previous. The previous version analyzed: analyze_neighborhood_heat 2026-06-01 to 2026-08-31, areas=citywide. Use the same dates and settings unless the user asks to change them.\n\nConstraints:\n- If no dates are given (and none were used before), analyze 2026-06-01 to 2026-08-31, the most recent complete summer.\n- Report temperatures in °F.\n- Use numbers only from this conversation's tool results.\n- Cite knowledge passages with their [S#] tags.\n\nBefore answering, work through these steps privately: (1) decide the dates and places the question needs; (2) call the tools for the numbers; (3) compare the result with the city average and with vegetation; (4) pick the knowledge passages that explain the pattern; (5) tailor the wording to the user's role and technical level. Output only the final JSON report.\n\nProvide your response in the following format:\nOne JSON object following the schema in your instructions.",
+   "knowledge": [
+    {
+     "id": "phl_extreme_heat_guide_resources::4",
+     "text": "[Neighborhoods at higher risk] created by the Philadelphia Department of Public Health and the Office of Sustainability.\nSome of the hottest neighborhoods in Philadelphia are:\n- Cobbs Creek.\n- Point Breeze.\n- Strawberry Mansion.\n- Hunting Park.\nAffected neighborhoods are hotter because they have:\n- Lower tree canopies with younger, shorter trees.\n- Fewer green spaces.\n- More exposed asphalt and dark surfaces, including black roofs.\n- Older, less weatherized homes, largely due to a history of redlining and lack of investment.\n## How to stay safe\n## Signs of heat-related illness\nMuscle cramps may be the first sign of heat-related illness.\nSymptoms may include:\n- Heavy sweating.\n- Painful muscle spasms, often in the abdomen, arms, or calves.\nWhat to do:\n- Stop activity and move to a cooler location.\n- Drink water.\n- Seek medical attention if cramps persist for more than one hour.",
+     "title": "Extreme heat guide: resources",
+     "url": "https://www.phila.gov/guides/extreme-heat-guide/resources/",
+     "publisher": "City of Philadelphia",
+     "distance": 0.237,
+     "tag": "S1"
+    },
+    {
+     "id": "phl_extreme_heat_guide_resources::15",
+     "text": "[Extreme heat impacts to Philadelphia] the burner is turned off.\nHistorically, underserved and under-resourced neighborhoods and communities of color are more likely to be harmed by extreme heat. Residents in these communities experience:\n- Higher rates of health conditions that can increase the risk of heat-related illnesses. This includes asthma, heart disease, and diabetes.\n- The highest energy burden (proportion of income spent on energy bills).\n- Less access to reliable and efficient cooling systems like mini-splits AC, heat pumps, and newer air-conditioning units.\n- Older housing that is drafty and harder to cool.\nThis pattern of unequal exposure and vulnerability shows that climate change is not only a public health issue; it is also a racial and social equity issue.\n## What the City is doing about rising heat",
+     "title": "Extreme heat guide: resources",
+     "url": "https://www.phila.gov/guides/extreme-heat-guide/resources/",
+     "publisher": "City of Philadelphia",
+     "distance": 0.244,
+     "tag": "S2"
+    },
+    {
+     "id": "phl_extreme_heat_guide_resources::16",
+     "text": "[What the City is doing about rising heat] pattern of unequal exposure and vulnerability shows that climate change is not only a public health issue; it is also a racial and social equity issue.\n## What the City is doing about rising heat\nPhiladelphia is working to address climate change. The City has programs and strategies designed to reduce citywide carbon emissions, while preparing Philadelphia for the impacts of climate change. The goal is to go carbon neutral by 2050. The programs and strategies are:\n- TreePhilly , an urban forestry program of Philadelphia Parks & Recreation and Fairmount Park Conservancy. Trees and greenspace absorb carbon, the main greenhouse gas behind climate change. They can provide relief from heat through shade and evapotranspiration.\n- Solarize Philly , a rooftop solar program of the Philadelphia Energy Authority. Switching to renewable systems like solar power is a critical part of reducing greenhouse gas emissions and making energy sustainable.",
+     "title": "Extreme heat guide: resources",
+     "url": "https://www.phila.gov/guides/extreme-heat-guide/resources/",
+     "publisher": "City of Philadelphia",
+     "distance": 0.245,
+     "tag": "S3"
+    },
+    {
+     "id": "phl_extreme_heat_guide_resources::14",
+     "text": "[Extreme heat impacts to Philadelphia] and respiratory diseases.\n- Put certain vulnerable populations at greater risk of health harms. This includes outdoor workers, unhoused communities, pregnant people, the elderly, and young people.\nThe effects of extreme heat are not felt equally across Philadelphia. During the summer months, some neighborhoods can be nearly 30°F hotter on average than others. One key reason is the urban heat island effect. Cities and neighborhoods with fewer trees and green spaces tend to be hotter than surrounding areas because buildings, roads, and other hard surfaces absorb and retain heat. This is similar to the way a cast-iron pan will radiate heat once its temperature increases and remains hot long after the burner is turned off.\nHistorically, underserved and under-resourced neighborhoods and communities of color are more likely to be harmed by extreme heat. Residents in these communities experience:",
+     "title": "Extreme heat guide: resources",
+     "url": "https://www.phila.gov/guides/extreme-heat-guide/resources/",
+     "publisher": "City of Philadelphia",
+     "distance": 0.264,
+     "tag": "S4"
+    }
+   ],
+   "tool_calls": [
+    {
+     "tool": "find_neighborhoods",
+     "args": {
+      "area": "South Philly"
+     },
+     "result": "{\"query\": \"South Philly\", \"match_type\": \"region\", \"districts\": [\"South\", \"Lower South\"], \"count\": 16, \"neighborhoods\": [\"Dickinson Narrows\", \"East Passyunk\", \"Girard Estates\", \"Grays Ferry\", \"Greenwich\", \"Lower Moyamensing\", \"Navy Yard\", \"Newbold\", \"Packer Park\", \"Passyunk Square\", \"Pennsport\", \"Point Breeze\", \"Riverfront\", \"Stadium District\", \"West Passyunk\", \"Whitman\"]}",
+     "seconds": 0.0
+    },
+    {
+     "tool": "analyze_neighborhood_heat",
+     "args": {
+      "start_date": "2026-06-01",
+      "end_date": "2026-08-31",
+      "areas": [
+       "Dickinson Narrows",
+       "East Passyunk",
+       "Girard Estates",
+       "Grays Ferry",
+       "Greenwich",
+       "Lower Moyamensing",
+       "Navy Yard",
+       "Newbold",
+       "Packer Park",
+       "Passyunk Square",
+       "Pennsport",
+       "Point Breeze",
+       "Riverfront",
+       "Stadium District",
+       "West Passyunk",
+       "Whitman"
+      ],
+      "top_n": 10
+     },
+     "result": "{\"units\": \"\\u00b0F\", \"period\": {\"start\": \"2026-06-01\", \"end\": \"2026-08-31\", \"summer_only\": true}, \"scenes_used\": [{\"scene_id\": \"LC08_L2SP_014032_20260723_02_T1\", \"date\": \"2026-07-23\", \"cloud_cover_pct\": 2.1, \"platform\": \"landsat-8\", \"clear_sky_pct_of_city_grid\": 99.9}, {\"scene_id\": \"LC09_L2SP_014032_20260613_02_T1\", \"date\": \"2026-06-13\", \"cloud_cover_pct\": 3.0, \"platform\": \"landsat-9\", \"clear_sky_pct_of_city_grid\": 100.0}, {\"scene_id\": \"LC08_L2SP_014032_20260808_02_T1\", \"date\": \"2026-08-08\", \"cloud_cover_pct\": 13.5, \"platform\": \"landsat-8\", \"clear_sky_pct_of_city_grid\": 84.4}, {\"scene_id\": \"LC08_L2SP_014032_20260824_02_T1\", \"date\": \"2026-08-24\", \"cloud_cover_pct\": 16.5, \"platform\": \"landsat-8\", \"clear_sky_pct_of_city_grid\": 83.7}, {\"scene_id\": \"LC08_L2SP_014032_20260605_02_T1\", \"date\": \"2026-06-05\", \"cloud_cover_pct\": 17.3, \"platform\": \"landsat-8\", \"clear_sky_pct_of_city_grid\": 31.8}, {\"scene_id\": \"LC09_L2SP_014032_20260731_02_T1\", \"date\": \"2026-07-31\", \"cloud_cover_pct\": 17.6, \"platform\": \"landsat-9\", \"clear_sky_pct_of_city_grid\": 71.7}], \"citywide_mean_temp\": 102.8, \"neighborhoods_ranked\": 159, \"hottest\": [{\"rank\": 1, \"neighborhood\": \"West Passyunk\", \"district\": \"South\", \"mean_temp\": 112.4, \"hottest_10pct_temp\": 114.1, \"vs_city_avg\": 9.5, \"vegetation_ndvi\": 0.14, \"clear_sky_coverage_pct\": 100}, {\"rank\": 2, \"neighborhood\": \"Whitman\", \"district\": \"South\", \"mean_temp\": 111.9, \"hottest_10pct_temp\": 113.7, \"vs_city_avg\": 9.1, \"vegetation_ndvi\": 0.16, \"clear_sky_coverage_pct\": 100}, {\"rank\": 3, \"neighborhood\": \"Lower Moyamensing\", \"district\": \"South\", \"mean_temp\": 111.8, \"hottest_10pct_temp\": 113.2, \"vs_city_avg\": 9.0, \"vegetation_ndvi\": 0.11, \"clear_sky_coverage_pct\": 100}, {\"rank\": 4, \"neighborhood\": \"Franklin Mills\", \"district\": \"Lower Far Northeast\", \"mean_temp\": 111.6, \"hottest_10pct_temp\": 120.0, \"vs_city_avg\": 8.8, \"vegetation_ndvi\": 0.33, \"clear_sky_coverage_pct\": 100}, {\"rank\": 5, \"neighborhood\": \"Girard Estates\", \"district\": \"South\", \"mean_temp\": 111.4, \"hottest_10pct_temp\": 117.8, \"vs_city_avg\": 8.5, \"vegetation_ndvi\": 0.2, \"clear_sky_coverage_pct\": 100}, {\"rank\": 6, \"neighborhood\": \"Newbold\", \"district\": \"South\", \"mean_temp\": 111.2, \"hottest_10pct_temp\": 113.0, \"vs_city_avg\": 8.4, \"vegetation_ndvi\": 0.11, \"clear_sky_coverage_pct\": 100}, {\"rank\": 7, \"neighborhood\": \"Upper Kensington\", \"district\": \"North\", \"mean_temp\": 110.9, \"hottest_10pct_temp\": 113.6, \"vs_city_avg\": 8.1, \"vegetation_ndvi\": 0.22, \"clear_sky_coverage_pct\": 100}, {\"rank\": 8, \"neighborhood\": \"Greenwich\", \"district\": \"South\", \"mean_temp\": 110.7, \"hottest_10pct_temp\": 112.7, \"vs_city_avg\": 7.8, \"vegetation_ndvi\": 0.14, \"clear_sky_coverage_pct\": 100}, {\"rank\": 9, \"neighborhood\": \"Point Breeze\", \"district\": \"South\", \"mean_temp\": 110.6, \"hottest_10pct_temp\": 113.1, \"vs_city_avg\": 7.8, \"vegetation_ndvi\": 0.18, \"clear_sky_coverage_pct\": 100}, {\"rank\": 10, \"neighborhood\": \"Franklinville\", \"district\": \"North\", \"mean_temp\": 110.6, \"hottest_10pct_temp\": 113.0, \"vs_city_avg\": 7.8, \"vege",
+     "seconds": 0.2
+    }
+   ],
+   "artifacts": [
+    {
+     "kind": "heat_map",
+     "title": "Land surface temperature, 2026-06-01 to 2026-08-31 (summer scenes)",
+     "path": "/Users/srujankd/Temple_University/Senior Year/DeepLearningAndLLM/final project/earth-eye/data/outputs/maps/heat_993ee05869b4.png",
+     "units": "°F",
+     "params": {
+      "start_date": "2026-06-01",
+      "end_date": "2026-08-31",
+      "areas": [
+       "Dickinson Narrows",
+       "East Passyunk",
+       "Girard Estates",
+       "Grays Ferry",
+       "Greenwich",
+       "Lower Moyamensing",
+       "Navy Yard",
+       "Newbold",
+       "Packer Park",
+       "Passyunk Square",
+       "Pennsport",
+       "Point Breeze",
+       "Riverfront",
+       "Stadium District",
+       "West Passyunk",
+       "Whitman"
+      ],
+      "top_n": 10,
+      "summer_only": true,
+      "max_cloud_cover": 20.0
+     },
+     "scenes": [
+      {
+       "scene_id": "LC08_L2SP_014032_20260723_02_T1",
+       "date": "2026-07-23",
+       "cloud_cover_pct": 2.1,
+       "platform": "landsat-8",
+       "clear_sky_pct_of_city_grid": 99.9
+      },
+      {
+       "scene_id": "LC09_L2SP_014032_20260613_02_T1",
+       "date": "2026-06-13",
+       "cloud_cover_pct": 3.0,
+       "platform": "landsat-9",
+       "clear_sky_pct_of_city_grid": 100.0
+      },
+      {
+       "scene_id": "LC08_L2SP_014032_20260808_02_T1",
+       "date": "2026-08-08",
+       "cloud_cover_pct": 13.5,
+       "platform": "landsat-8",
+       "clear_sky_pct_of_city_grid": 84.4
+      },
+      {
+       "scene_id": "LC08_L2SP_014032_20260824_02_T1",
+       "date": "2026-08-24",
+       "cloud_cover_pct": 16.5,
+       "platform": "landsat-8",
+       "clear_sky_pct_of_city_grid": 83.7
+      },
+      {
+       "scene_id": "LC08_L2SP_014032_20260605_02_T1",
+       "date": "2026-06-05",
+       "cloud_cover_pct": 17.3,
+       "platform": "landsat-8",
+       "clear_sky_pct_of_city_grid": 31.8
+      },
+      {
+       "scene_id": "LC09_L2SP_014032_20260731_02_T1",
+       "date": "2026-07-31",
+       "cloud_cover_pct": 17.6,
+       "platform": "landsat-9",
+       "clear_sky_pct_of_city_grid": 71.7
+      }
+     ],
+     "city_mean": 102.8,
+     "table": [
+      {
+       "rank": 1,
+       "neighborhood": "West Passyunk",
+       "district": "South",
+       "mean_temp": 112.4,
+       "hottest_10pct_temp": 114.1,
+       "vs_city_avg": 9.5,
+       "vegetation_ndvi": 0.14,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 2,
+       "neighborhood": "Whitman",
+       "district": "South",
+       "mean_temp": 111.9,
+       "hottest_10pct_temp": 113.7,
+       "vs_city_avg": 9.1,
+       "vegetation_ndvi": 0.16,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 3,
+       "neighborhood": "Lower Moyamensing",
+       "district": "South",
+       "mean_temp": 111.8,
+       "hottest_10pct_temp": 113.2,
+       "vs_city_avg": 9.0,
+       "vegetation_ndvi": 0.11,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 4,
+       "neighborhood": "Franklin Mills",
+       "district": "Lower Far Northeast",
+       "mean_temp": 111.6,
+       "hottest_10pct_temp": 120.0,
+       "vs_city_avg": 8.8,
+       "vegetation_ndvi": 0.33,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 5,
+       "neighborhood": "Girard Estates",
+       "district": "South",
+       "mean_temp": 111.4,
+       "hottest_10pct_temp": 117.8,
+       "vs_city_avg": 8.5,
+       "vegetation_ndvi": 0.2,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 6,
+       "neighborhood": "Newbold",
+       "district": "South",
+       "mean_temp": 111.2,
+       "hottest_10pct_temp": 113.0,
+       "vs_city_avg": 8.4,
+       "vegetation_ndvi": 0.11,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 7,
+       "neighborhood": "Upper Kensington",
+       "district": "North",
+       "mean_temp": 110.9,
+       "hottest_10pct_temp": 113.6,
+       "vs_city_avg": 8.1,
+       "vegetation_ndvi": 0.22,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 8,
+       "neighborhood": "Greenwich",
+       "district": "South",
+       "mean_temp": 110.7,
+       "hottest_10pct_temp": 112.7,
+       "vs_city_avg": 7.8,
+       "vegetation_ndvi": 0.14,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 9,
+       "neighborhood": "Point Breeze",
+       "district": "South",
+       "mean_temp": 110.6,
+       "hottest_10pct_temp": 113.1,
+       "vs_city_avg": 7.8,
+       "vegetation_ndvi": 0.18,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 10,
+       "neighborhood": "Franklinville",
+       "district": "North",
+       "mean_temp": 110.6,
+       "hottest_10pct_temp": 113.0,
+       "vs_city_avg": 7.8,
+       "vegetation_ndvi": 0.25,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 11,
+       "neighborhood": "East Passyunk",
+       "district": "South",
+       "mean_temp": 110.5,
+       "hottest_10pct_temp": 113.4,
+       "vs_city_avg": 7.7,
+       "vegetation_ndvi": 0.12,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 12,
+       "neighborhood": "Fairhill",
+       "district": "North",
+       "mean_temp": 110.1,
+       "hottest_10pct_temp": 112.4,
+       "vs_city_avg": 7.2,
+       "vegetation_ndvi": 0.26,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 13,
+       "neighborhood": "Yorktown",
+       "district": "Lower North",
+       "mean_temp": 110.0,
+       "hottest_10pct_temp": 113.2,
+       "vs_city_avg": 7.2,
+       "vegetation_ndvi": 0.29,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 14,
+       "neighborhood": "Glenwood",
+       "district": "North",
+       "mean_temp": 109.8,
+       "hottest_10pct_temp": 113.5,
+       "vs_city_avg": 7.0,
+       "vegetation_ndvi": 0.28,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 15,
+       "neighborhood": "McGuire",
+       "district": "North",
+       "mean_temp": 109.7,
+       "hottest_10pct_temp": 112.0,
+       "vs_city_avg": 6.9,
+       "vegetation_ndvi": 0.24,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 16,
+       "neighborhood": "Harrowgate",
+       "district": "River Wards",
+       "mean_temp": 109.4,
+       "hottest_10pct_temp": 113.4,
+       "vs_city_avg": 6.6,
+       "vegetation_ndvi": 0.22,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 17,
+       "neighborhood": "Graduate Hospital",
+       "district": "Central",
+       "mean_temp": 109.2,
+       "hottest_10pct_temp": 111.8,
+       "vs_city_avg": 6.4,
+       "vegetation_ndvi": 0.21,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 18,
+       "neighborhood": "Pennsport",
+       "district": "South",
+       "mean_temp": 109.0,
+       "hottest_10pct_temp": 112.9,
+       "vs_city_avg": 6.1,
+       "vegetation_ndvi": 0.17,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 19,
+       "neighborhood": "Mayfair",
+       "district": "North Delaware",
+       "mean_temp": 108.9,
+       "hottest_10pct_temp": 113.5,
+       "vs_city_avg": 6.1,
+       "vegetation_ndvi": 0.33,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 20,
+       "neighborhood": "West Poplar",
+       "district": "Central",
+       "mean_temp": 108.9,
+       "hottest_10pct_temp": 111.4,
+       "vs_city_avg": 6.1,
+       "vegetation_ndvi": 0.28,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 21,
+       "neighborhood": "Brewerytown",
+       "district": "Lower North",
+       "mean_temp": 108.9,
+       "hottest_10pct_temp": 111.4,
+       "vs_city_avg": 6.1,
+       "vegetation_ndvi": 0.26,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 22,
+       "neighborhood": "Crescentville",
+       "district": "Lower Northeast",
+       "mean_temp": 108.8,
+       "hottest_10pct_temp": 114.5,
+       "vs_city_avg": 6.0,
+       "vegetation_ndvi": 0.26,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 23,
+       "neighborhood": "Frankford",
+       "district": "Lower Northeast",
+       "mean_temp": 108.8,
+       "hottest_10pct_temp": 112.5,
+       "vs_city_avg": 6.0,
+       "vegetation_ndvi": 0.3,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 24,
+       "neighborhood": "Center City East",
+       "district": "Central",
+       "mean_temp": 108.8,
+       "hottest_10pct_temp": 113.2,
+       "vs_city_avg": 6.0,
+       "vegetation_ndvi": 0.11,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 25,
+       "neighborhood": "Kensington, Old",
+       "district": "Lower North",
+       "mean_temp": 108.7,
+       "hottest_10pct_temp": 111.1,
+       "vs_city_avg": 5.9,
+       "vegetation_ndvi": 0.2,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 26,
+       "neighborhood": "Hunting Park",
+       "district": "North",
+       "mean_temp": 108.6,
+       "hottest_10pct_temp": 113.9,
+       "vs_city_avg": 5.7,
+       "vegetation_ndvi": 0.31,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 27,
+       "neighborhood": "Fairmount",
+       "district": "Central",
+       "mean_temp": 108.5,
+       "hottest_10pct_temp": 111.7,
+       "vs_city_avg": 5.7,
+       "vegetation_ndvi": 0.24,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 28,
+       "neighborhood": "Sharswood",
+       "district": "Lower North",
+       "mean_temp": 108.3,
+       "hottest_10pct_temp": 111.5,
+       "vs_city_avg": 5.5,
+       "vegetation_ndvi": 0.3,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 29,
+       "neighborhood": "Carroll Park",
+       "district": "West",
+       "mean_temp": 108.3,
+       "hottest_10pct_temp": 111.8,
+       "vs_city_avg": 5.5,
+       "vegetation_ndvi": 0.3,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 30,
+       "neighborhood": "East Kensington",
+       "district": "River Wards",
+       "mean_temp": 108.2,
+       "hottest_10pct_temp": 110.6,
+       "vs_city_avg": 5.4,
+       "vegetation_ndvi": 0.18,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 31,
+       "neighborhood": "Hartranft",
+       "district": "Lower North",
+       "mean_temp": 108.2,
+       "hottest_10pct_temp": 111.5,
+       "vs_city_avg": 5.4,
+       "vegetation_ndvi": 0.31,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 32,
+       "neighborhood": "Stadium District",
+       "district": "Lower South",
+       "mean_temp": 108.1,
+       "hottest_10pct_temp": 112.8,
+       "vs_city_avg": 5.2,
+       "vegetation_ndvi": 0.26,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 33,
+       "neighborhood": "Grays Ferry",
+       "district": "South",
+       "mean_temp": 108.0,
+       "hottest_10pct_temp": 112.2,
+       "vs_city_avg": 5.1,
+       "vegetation_ndvi": 0.28,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 34,
+       "neighborhood": "Callowhill",
+       "district": "Central",
+       "mean_temp": 107.9,
+       "hottest_10pct_temp": 111.4,
+       "vs_city_avg": 5.0,
+       "vegetation_ndvi": 0.16,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 35,
+       "neighborhood": "Riverfront",
+       "district": "South",
+       "mean_temp": 107.8,
+       "hottest_10pct_temp": 116.1,
+       "vs_city_avg": 5.0,
+       "vegetation_ndvi": 0.22,
+       "clear_sky_coverage_pct": 98
+      },
+      {
+       "rank": 36,
+       "neighborhood": "Kensington, West",
+       "district": "Lower North",
+       "mean_temp": 107.8,
+       "hottest_10pct_temp": 110.3,
+       "vs_city_avg": 4.9,
+       "vegetation_ndvi": 0.26,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 37,
+       "neighborhood": "Fishtown - Lower Kensington",
+       "district": "River Wards",
+       "mean_temp": 107.7,
+       "hottest_10pct_temp": 111.4,
+       "vs_city_avg": 4.9,
+       "vegetation_ndvi": 0.21,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 38,
+       "neighborhood": "Oxford Circle",
+       "district": "Central Northeast",
+       "mean_temp": 107.6,
+       "hottest_10pct_temp": 111.7,
+       "vs_city_avg": 4.8,
+       "vegetation_ndvi": 0.31,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 39,
+       "neighborhood": "Strawberry Mansion",
+       "district": "Lower North",
+       "mean_temp": 107.5,
+       "hottest_10pct_temp": 112.1,
+       "vs_city_avg": 4.7,
+       "vegetation_ndvi": 0.35,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 40,
+       "neighborhood": "Summerdale",
+       "district": "Lower Northeast",
+       "mean_temp": 107.5,
+       "hottest_10pct_temp": 110.8,
+       "vs_city_avg": 4.7,
+       "vegetation_ndvi": 0.26,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 41,
+       "neighborhood": "Walnut Hill",
+       "district": "University Southwest",
+       "mean_temp": 107.5,
+       "hottest_10pct_temp": 110.8,
+       "vs_city_avg": 4.7,
+       "vegetation_ndvi": 0.23,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 42,
+       "neighborhood": "Passyunk Square",
+       "district": "South",
+       "mean_temp": 107.5,
+       "hottest_10pct_temp": 110.7,
+       "vs_city_avg": 4.7,
+       "vegetation_ndvi": 0.17,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 43,
+       "neighborhood": "Stanton",
+       "district": "Lower North",
+       "mean_temp": 107.4,
+       "hottest_10pct_temp": 112.0,
+       "vs_city_avg": 4.6,
+       "vegetation_ndvi": 0.35,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 44,
+       "neighborhood": "Cobbs Creek",
+       "district": "West",
+       "mean_temp": 107.4,
+       "hottest_10pct_temp": 112.4,
+       "vs_city_avg": 4.6,
+       "vegetation_ndvi": 0.29,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 45,
+       "neighborhood": "Francisville",
+       "district": "Central",
+       "mean_temp": 107.4,
+       "hottest_10pct_temp": 109.9,
+       "vs_city_avg": 4.6,
+       "vegetation_ndvi": 0.21,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 46,
+       "neighborhood": "Feltonville",
+       "district": "North",
+       "mean_temp": 107.3,
+       "hottest_10pct_temp": 112.0,
+       "vs_city_avg": 4.5,
+       "vegetation_ndvi": 0.31,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 47,
+       "neighborhood": "Tioga",
+       "district": "North",
+       "mean_temp": 107.3,
+       "hottest_10pct_temp": 111.9,
+       "vs_city_avg": 4.4,
+       "vegetation_ndvi": 0.33,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 48,
+       "neighborhood": "Penrose",
+       "district": "Lower Southwest",
+       "mean_temp": 107.2,
+       "hottest_10pct_temp": 111.4,
+       "vs_city_avg": 4.4,
+       "vegetation_ndvi": 0.4,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 49,
+       "neighborhood": "Lexington Park",
+       "district": "Central Northeast",
+       "mean_temp": 107.2,
+       "hottest_10pct_temp": 111.6,
+       "vs_city_avg": 4.4,
+       "vegetation_ndvi": 0.42,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 50,
+       "neighborhood": "Chinatown",
+       "district": "Central",
+       "mean_temp": 107.1,
+       "hottest_10pct_temp": 108.7,
+       "vs_city_avg": 4.3,
+       "vegetation_ndvi": 0.1,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 51,
+       "neighborhood": "North Central",
+       "district": "Lower North",
+       "mean_temp": 107.1,
+       "hottest_10pct_temp": 110.7,
+       "vs_city_avg": 4.2,
+       "vegetation_ndvi": 0.3,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 52,
+       "neighborhood": "Richmond",
+       "district": "River Wards",
+       "mean_temp": 107.1,
+       "hottest_10pct_temp": 112.8,
+       "vs_city_avg": 4.2,
+       "vegetation_ndvi": 0.24,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 53,
+       "neighborhood": "Spring Garden",
+       "district": "Central",
+       "mean_temp": 107.0,
+       "hottest_10pct_temp": 112.7,
+       "vs_city_avg": 4.2,
+       "vegetation_ndvi": 0.23,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 54,
+       "neighborhood": "Elmwood",
+       "district": "Lower Southwest",
+       "mean_temp": 106.9,
+       "hottest_10pct_temp": 110.7,
+       "vs_city_avg": 4.1,
+       "vegetation_ndvi": 0.32,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 55,
+       "neighborhood": "Tacony",
+       "district": "North Delaware",
+       "mean_temp": 106.9,
+       "hottest_10pct_temp": 112.1,
+       "vs_city_avg": 4.1,
+       "vegetation_ndvi": 0.31,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 56,
+       "neighborhood": "Southwest Schuylkill",
+       "district": "University Southwest",
+       "mean_temp": 106.9,
+       "hottest_10pct_temp": 111.2,
+       "vs_city_avg": 4.0,
+       "vegetation_ndvi": 0.31,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 57,
+       "neighborhood": "Nicetown",
+       "district": "North",
+       "mean_temp": 106.8,
+       "hottest_10pct_temp": 109.7,
+       "vs_city_avg": 4.0,
+       "vegetation_ndvi": 0.34,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 58,
+       "neighborhood": "Olney",
+       "district": "Upper North",
+       "mean_temp": 106.8,
+       "hottest_10pct_temp": 111.5,
+       "vs_city_avg": 3.9,
+       "vegetation_ndvi": 0.35,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 59,
+       "neighborhood": "Modena",
+       "district": "Lower Far Northeast",
+       "mean_temp": 106.7,
+       "hottest_10pct_temp": 112.2,
+       "vs_city_avg": 3.9,
+       "vegetation_ndvi": 0.46,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 60,
+       "neighborhood": "Belmont",
+       "district": "West",
+       "mean_temp": 106.7,
+       "hottest_10pct_temp": 109.9,
+       "vs_city_avg": 3.9,
+       "vegetation_ndvi": 0.31,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 61,
+       "neighborhood": "Haddington",
+       "district": "West",
+       "mean_temp": 106.7,
+       "hottest_10pct_temp": 109.9,
+       "vs_city_avg": 3.8,
+       "vegetation_ndvi": 0.28,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 62,
+       "neighborhood": "Juniata Park",
+       "district": "North",
+       "mean_temp": 106.6,
+       "hottest_10pct_temp": 113.2,
+       "vs_city_avg": 3.8,
+       "vegetation_ndvi": 0.3,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 63,
+       "neighborhood": "Dickinson Narrows",
+       "district": "South",
+       "mean_temp": 106.6,
+       "hottest_10pct_temp": 108.5,
+       "vs_city_avg": 3.7,
+       "vegetation_ndvi": 0.17,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 64,
+       "neighborhood": "Ludlow",
+       "district": "Lower North",
+       "mean_temp": 106.5,
+       "hottest_10pct_temp": 109.9,
+       "vs_city_avg": 3.7,
+       "vegetation_ndvi": 0.31,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 65,
+       "neighborhood": "Northern Liberties",
+       "district": "Central",
+       "mean_temp": 106.4,
+       "hottest_10pct_temp": 110.1,
+       "vs_city_avg": 3.6,
+       "vegetation_ndvi": 0.21,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 66,
+       "neighborhood": "West Powelton",
+       "district": "University Southwest",
+       "mean_temp": 106.3,
+       "hottest_10pct_temp": 110.0,
+       "vs_city_avg": 3.5,
+       "vegetation_ndvi": 0.33,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 67,
+       "neighborhood": "Ogontz",
+       "district": "Upper North",
+       "mean_temp": 106.2,
+       "hottest_10pct_temp": 109.7,
+       "vs_city_avg": 3.3,
+       "vegetation_ndvi": 0.34,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 68,
+       "neighborhood": "Rittenhouse",
+       "district": "Central",
+       "mean_temp": 105.9,
+       "hottest_10pct_temp": 109.2,
+       "vs_city_avg": 3.1,
+       "vegetation_ndvi": 0.19,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 69,
+       "neighborhood": "Wissinoming",
+       "district": "North Delaware",
+       "mean_temp": 105.9,
+       "hottest_10pct_temp": 110.9,
+       "vs_city_avg": 3.0,
+       "vegetation_ndvi": 0.33,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 70,
+       "neighborhood": "Pennypack",
+       "district": "Lower Far Northeast",
+       "mean_temp": 105.8,
+       "hottest_10pct_temp": 115.3,
+       "vs_city_avg": 3.0,
+       "vegetation_ndvi": 0.38,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 71,
+       "neighborhood": "Fern Rock",
+       "district": "Upper North",
+       "mean_temp": 105.8,
+       "hottest_10pct_temp": 109.8,
+       "vs_city_avg": 2.9,
+       "vegetation_ndvi": 0.32,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 72,
+       "neighborhood": "Northeast Phila Airport",
+       "district": "Lower Far Northeast",
+       "mean_temp": 105.6,
+       "hottest_10pct_temp": 113.8,
+       "vs_city_avg": 2.8,
+       "vegetation_ndvi": 0.47,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 73,
+       "neighborhood": "Lawndale",
+       "district": "Lower Northeast",
+       "mean_temp": 105.6,
+       "hottest_10pct_temp": 111.8,
+       "vs_city_avg": 2.8,
+       "vegetation_ndvi": 0.37,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 74,
+       "neighborhood": "West Parkside",
+       "district": "West Park",
+       "mean_temp": 105.4,
+       "hottest_10pct_temp": 110.6,
+       "vs_city_avg": 2.6,
+       "vegetation_ndvi": 0.27,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 75,
+       "neighborhood": "University City",
+       "district": "University Southwest",
+       "mean_temp": 105.4,
+       "hottest_10pct_temp": 110.2,
+       "vs_city_avg": 2.5,
+       "vegetation_ndvi": 0.31,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 76,
+       "neighborhood": "Haverford North",
+       "district": "West",
+       "mean_temp": 105.4,
+       "hottest_10pct_temp": 111.4,
+       "vs_city_avg": 2.5,
+       "vegetation_ndvi": 0.35,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 77,
+       "neighborhood": "Washington Square West",
+       "district": "Central",
+       "mean_temp": 105.3,
+       "hottest_10pct_temp": 108.0,
+       "vs_city_avg": 2.5,
+       "vegetation_ndvi": 0.18,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 78,
+       "neighborhood": "West Oak Lane",
+       "district": "Upper North",
+       "mean_temp": 105.2,
+       "hottest_10pct_temp": 109.2,
+       "vs_city_avg": 2.4,
+       "vegetation_ndvi": 0.35,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 79,
+       "neighborhood": "Allegheny West",
+       "district": "North",
+       "mean_temp": 105.2,
+       "hottest_10pct_temp": 113.0,
+       "vs_city_avg": 2.4,
+       "vegetation_ndvi": 0.41,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 80,
+       "neighborhood": "Dunlap",
+       "district": "West",
+       "mean_temp": 105.2,
+       "hottest_10pct_temp": 108.5,
+       "vs_city_avg": 2.3,
+       "vegetation_ndvi": 0.31,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 81,
+       "neighborhood": "Hawthorne",
+       "district": "Central",
+       "mean_temp": 105.1,
+       "hottest_10pct_temp": 109.0,
+       "vs_city_avg": 2.3,
+       "vegetation_ndvi": 0.22,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 82,
+       "neighborhood": "Bridesburg",
+       "district": "River Wards",
+       "mean_temp": 105.0,
+       "hottest_10pct_temp": 110.0,
+       "vs_city_avg": 2.2,
+       "vegetation_ndvi": 0.29,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 83,
+       "neighborhood": "Rhawnhurst",
+       "district": "Central Northeast",
+       "mean_temp": 105.0,
+       "hottest_10pct_temp": 110.5,
+       "vs_city_avg": 2.2,
+       "vegetation_ndvi": 0.36,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 84,
+       "neighborhood": "Woodland Terrace",
+       "district": "University Southwest",
+       "mean_temp": 104.9,
+       "hottest_10pct_temp": 108.2,
+       "vs_city_avg": 2.1,
+       "vegetation_ndvi": 0.35,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 85,
+       "neighborhood": "East Poplar",
+       "district": "Central",
+       "mean_temp": 104.9,
+       "hottest_10pct_temp": 107.8,
+       "vs_city_avg": 2.1,
+       "vegetation_ndvi": 0.32,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 86,
+       "neighborhood": "Holmesburg",
+       "district": "North Delaware",
+       "mean_temp": 104.8,
+       "hottest_10pct_temp": 112.9,
+       "vs_city_avg": 2.0,
+       "vegetation_ndvi": 0.39,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 87,
+       "neighborhood": "Paschall",
+       "district": "Lower Southwest",
+       "mean_temp": 104.8,
+       "hottest_10pct_temp": 109.4,
+       "vs_city_avg": 2.0,
+       "vegetation_ndvi": 0.36,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 88,
+       "neighborhood": "Logan",
+       "district": "Upper North",
+       "mean_temp": 104.8,
+       "hottest_10pct_temp": 110.1,
+       "vs_city_avg": 1.9,
+       "vegetation_ndvi": 0.39,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 89,
+       "neighborhood": "Old City",
+       "district": "Central",
+       "mean_temp": 104.7,
+       "hottest_10pct_temp": 109.4,
+       "vs_city_avg": 1.9,
+       "vegetation_ndvi": 0.24,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 90,
+       "neighborhood": "East Parkside",
+       "district": "West Park",
+       "mean_temp": 104.6,
+       "hottest_10pct_temp": 108.3,
+       "vs_city_avg": 1.8,
+       "vegetation_ndvi": 0.34,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 91,
+       "neighborhood": "Mantua",
+       "district": "West",
+       "mean_temp": 104.5,
+       "hottest_10pct_temp": 109.0,
+       "vs_city_avg": 1.6,
+       "vegetation_ndvi": 0.36,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 92,
+       "neighborhood": "Germantown, Morton",
+       "district": "Upper Northwest",
+       "mean_temp": 104.4,
+       "hottest_10pct_temp": 107.7,
+       "vs_city_avg": 1.6,
+       "vegetation_ndvi": 0.37,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 93,
+       "neighborhood": "Queen Village",
+       "district": "Central",
+       "mean_temp": 104.3,
+       "hottest_10pct_temp": 107.2,
+       "vs_city_avg": 1.5,
+       "vegetation_ndvi": 0.25,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 94,
+       "neighborhood": "Spruce Hill",
+       "district": "University Southwest",
+       "mean_temp": 104.1,
+       "hottest_10pct_temp": 109.4,
+       "vs_city_avg": 1.3,
+       "vegetation_ndvi": 0.35,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 95,
+       "neighborhood": "Navy Yard",
+       "district": "Lower South",
+       "mean_temp": 104.1,
+       "hottest_10pct_temp": 115.7,
+       "vs_city_avg": 1.3,
+       "vegetation_ndvi": 0.37,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 96,
+       "neighborhood": "Kingsessing",
+       "district": "University Southwest",
+       "mean_temp": 104.1,
+       "hottest_10pct_temp": 111.2,
+       "vs_city_avg": 1.3,
+       "vegetation_ndvi": 0.41,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 97,
+       "neighborhood": "Millbrook",
+       "district": "Lower Far Northeast",
+       "mean_temp": 104.1,
+       "hottest_10pct_temp": 109.1,
+       "vs_city_avg": 1.3,
+       "vegetation_ndvi": 0.48,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 98,
+       "neighborhood": "Logan Square",
+       "district": "Central",
+       "mean_temp": 104.1,
+       "hottest_10pct_temp": 109.8,
+       "vs_city_avg": 1.3,
+       "vegetation_ndvi": 0.3,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 99,
+       "neighborhood": "Aston-Woodbridge",
+       "district": "Lower Far Northeast",
+       "mean_temp": 104.0,
+       "hottest_10pct_temp": 110.2,
+       "vs_city_avg": 1.2,
+       "vegetation_ndvi": 0.52,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 100,
+       "neighborhood": "Cedar Park",
+       "district": "University Southwest",
+       "mean_temp": 104.0,
+       "hottest_10pct_temp": 108.3,
+       "vs_city_avg": 1.1,
+       "vegetation_ndvi": 0.37,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 101,
+       "neighborhood": "Pennypack Woods",
+       "district": "Lower Far Northeast",
+       "mean_temp": 103.9,
+       "hottest_10pct_temp": 112.7,
+       "vs_city_avg": 1.1,
+       "vegetation_ndvi": 0.51,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 102,
+       "neighborhood": "Bella Vista",
+       "district": "Central",
+       "mean_temp": 103.9,
+       "hottest_10pct_temp": 106.0,
+       "vs_city_avg": 1.0,
+       "vegetation_ndvi": 0.18,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 103,
+       "neighborhood": "Wynnefield",
+       "district": "West Park",
+       "mean_temp": 103.8,
+       "hottest_10pct_temp": 110.9,
+       "vs_city_avg": 1.0,
+       "vegetation_ndvi": 0.45,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 104,
+       "neighborhood": "Powelton",
+       "district": "University Southwest",
+       "mean_temp": 103.7,
+       "hottest_10pct_temp": 106.0,
+       "vs_city_avg": 0.8,
+       "vegetation_ndvi": 0.4,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 105,
+       "neighborhood": "Morrell Park",
+       "district": "Lower Far Northeast",
+       "mean_temp": 103.7,
+       "hottest_10pct_temp": 109.9,
+       "vs_city_avg": 0.8,
+       "vegetation_ndvi": 0.48,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 106,
+       "neighborhood": "Roxborough",
+       "district": "Lower Northwest",
+       "mean_temp": 103.6,
+       "hottest_10pct_temp": 107.9,
+       "vs_city_avg": 0.7,
+       "vegetation_ndvi": 0.44,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 107,
+       "neighborhood": "Germantown, Southwest",
+       "district": "Upper Northwest",
+       "mean_temp": 103.4,
+       "hottest_10pct_temp": 108.3,
+       "vs_city_avg": 0.6,
+       "vegetation_ndvi": 0.44,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 108,
+       "neighborhood": "Wissahickon",
+       "district": "Lower Northwest",
+       "mean_temp": 103.3,
+       "hottest_10pct_temp": 107.8,
+       "vs_city_avg": 0.5,
+       "vegetation_ndvi": 0.41,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 109,
+       "neighborhood": "Fitler Square",
+       "district": "Central",
+       "mean_temp": 103.3,
+       "hottest_10pct_temp": 107.8,
+       "vs_city_avg": 0.5,
+       "vegetation_ndvi": 0.32,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 110,
+       "neighborhood": "Fox Chase",
+       "district": "Central Northeast",
+       "mean_temp": 103.3,
+       "hottest_10pct_temp": 108.8,
+       "vs_city_avg": 0.5,
+       "vegetation_ndvi": 0.5,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 111,
+       "neighborhood": "Melrose Park Gardens",
+       "district": "Upper North",
+       "mean_temp": 103.3,
+       "hottest_10pct_temp": 108.4,
+       "vs_city_avg": 0.5,
+       "vegetation_ndvi": 0.45,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 112,
+       "neighborhood": "Mill Creek",
+       "district": "West",
+       "mean_temp": 103.2,
+       "hottest_10pct_temp": 107.3,
+       "vs_city_avg": 0.4,
+       "vegetation_ndvi": 0.4,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 113,
+       "neighborhood": "Bustleton",
+       "district": "Upper Far Northeast",
+       "mean_temp": 103.2,
+       "hottest_10pct_temp": 109.3,
+       "vs_city_avg": 0.4,
+       "vegetation_ndvi": 0.52,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 114,
+       "neighborhood": "Germantown, Westside",
+       "district": "Upper Northwest",
+       "mean_temp": 103.1,
+       "hottest_10pct_temp": 106.3,
+       "vs_city_avg": 0.3,
+       "vegetation_ndvi": 0.45,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 115,
+       "neighborhood": "Industrial",
+       "district": "Lower Southwest",
+       "mean_temp": 103.1,
+       "hottest_10pct_temp": 110.6,
+       "vs_city_avg": 0.3,
+       "vegetation_ndvi": 0.29,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 116,
+       "neighborhood": "Manayunk",
+       "district": "Lower Northwest",
+       "mean_temp": 103.0,
+       "hottest_10pct_temp": 108.3,
+       "vs_city_avg": 0.2,
+       "vegetation_ndvi": 0.4,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 117,
+       "neighborhood": "Garden Court",
+       "district": "University Southwest",
+       "mean_temp": 102.9,
+       "hottest_10pct_temp": 105.5,
+       "vs_city_avg": 0.1,
+       "vegetation_ndvi": 0.33,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 118,
+       "neighborhood": "Burholme",
+       "district": "Central Northeast",
+       "mean_temp": 102.9,
+       "hottest_10pct_temp": 110.4,
+       "vs_city_avg": 0.1,
+       "vegetation_ndvi": 0.54,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 119,
+       "neighborhood": "Academy Gardens",
+       "district": "Lower Far Northeast",
+       "mean_temp": 102.9,
+       "hottest_10pct_temp": 108.9,
+       "vs_city_avg": 0.1,
+       "vegetation_ndvi": 0.51,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 120,
+       "neighborhood": "Parkwood Manor",
+       "district": "Lower Far Northeast",
+       "mean_temp": 102.5,
+       "hottest_10pct_temp": 109.6,
+       "vs_city_avg": -0.3,
+       "vegetation_ndvi": 0.52,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 121,
+       "neighborhood": "Society Hill",
+       "district": "Central",
+       "mean_temp": 102.4,
+       "hottest_10pct_temp": 106.0,
+       "vs_city_avg": -0.4,
+       "vegetation_ndvi": 0.34,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 122,
+       "neighborhood": "Somerton",
+       "district": "Upper Far Northeast",
+       "mean_temp": 102.2,
+       "hottest_10pct_temp": 109.9,
+       "vs_city_avg": -0.6,
+       "vegetation_ndvi": 0.51,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 123,
+       "neighborhood": "Wynnefield Heights",
+       "district": "West Park",
+       "mean_temp": 102.2,
+       "hottest_10pct_temp": 108.9,
+       "vs_city_avg": -0.7,
+       "vegetation_ndvi": 0.45,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 124,
+       "neighborhood": "East Oak Lane",
+       "district": "Upper North",
+       "mean_temp": 102.0,
+       "hottest_10pct_temp": 106.8,
+       "vs_city_avg": -0.8,
+       "vegetation_ndvi": 0.5,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 125,
+       "neighborhood": "Germantown, Penn Knox",
+       "district": "Upper Northwest",
+       "mean_temp": 101.9,
+       "hottest_10pct_temp": 107.2,
+       "vs_city_avg": -0.9,
+       "vegetation_ndvi": 0.43,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 126,
+       "neighborhood": "Winchester Park",
+       "district": "Lower Far Northeast",
+       "mean_temp": 101.9,
+       "hottest_10pct_temp": 105.9,
+       "vs_city_avg": -0.9,
+       "vegetation_ndvi": 0.5,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 127,
+       "neighborhood": "Torresdale",
+       "district": "North Delaware",
+       "mean_temp": 101.9,
+       "hottest_10pct_temp": 109.2,
+       "vs_city_avg": -0.9,
+       "vegetation_ndvi": 0.51,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 128,
+       "neighborhood": "Normandy Village",
+       "district": "Lower Far Northeast",
+       "mean_temp": 101.7,
+       "hottest_10pct_temp": 108.7,
+       "vs_city_avg": -1.1,
+       "vegetation_ndvi": 0.56,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 129,
+       "neighborhood": "Cedarbrook",
+       "district": "Upper North",
+       "mean_temp": 101.5,
+       "hottest_10pct_temp": 106.4,
+       "vs_city_avg": -1.4,
+       "vegetation_ndvi": 0.43,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 130,
+       "neighborhood": "Germantown, East",
+       "district": "Upper Northwest",
+       "mean_temp": 100.9,
+       "hottest_10pct_temp": 106.9,
+       "vs_city_avg": -1.9,
+       "vegetation_ndvi": 0.52,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 131,
+       "neighborhood": "Overbrook",
+       "district": "West",
+       "mean_temp": 100.8,
+       "hottest_10pct_temp": 109.5,
+       "vs_city_avg": -2.0,
+       "vegetation_ndvi": 0.5,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 132,
+       "neighborhood": "Mount Airy, East",
+       "district": "Upper Northwest",
+       "mean_temp": 100.3,
+       "hottest_10pct_temp": 105.2,
+       "vs_city_avg": -2.6,
+       "vegetation_ndvi": 0.53,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 133,
+       "neighborhood": "Airport",
+       "district": "Lower Southwest",
+       "mean_temp": 100.1,
+       "hottest_10pct_temp": 111.5,
+       "vs_city_avg": -2.7,
+       "vegetation_ndvi": 0.49,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 134,
+       "neighborhood": "Northwood",
+       "district": "Lower Northeast",
+       "mean_temp": 99.9,
+       "hottest_10pct_temp": 107.8,
+       "vs_city_avg": -2.9,
+       "vegetation_ndvi": 0.55,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 135,
+       "neighborhood": "Clearview",
+       "district": "Lower Southwest",
+       "mean_temp": 99.7,
+       "hottest_10pct_temp": 106.7,
+       "vs_city_avg": -3.1,
+       "vegetation_ndvi": 0.5,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 136,
+       "neighborhood": "Germantown, West Central",
+       "district": "Upper Northwest",
+       "mean_temp": 99.5,
+       "hottest_10pct_temp": 104.6,
+       "vs_city_avg": -3.3,
+       "vegetation_ndvi": 0.54,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 137,
+       "neighborhood": "West Torresdale",
+       "district": "Lower Far Northeast",
+       "mean_temp": 99.2,
+       "hottest_10pct_temp": 107.7,
+       "vs_city_avg": -3.6,
+       "vegetation_ndvi": 0.69,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 138,
+       "neighborhood": "Wister",
+       "district": "Upper Northwest",
+       "mean_temp": 99.2,
+       "hottest_10pct_temp": 103.7,
+       "vs_city_avg": -3.6,
+       "vegetation_ndvi": 0.53,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 139,
+       "neighborhood": "Bartram Village",
+       "district": "University Southwest",
+       "mean_temp": 99.1,
+       "hottest_10pct_temp": 107.8,
+       "vs_city_avg": -3.7,
+       "vegetation_ndvi": 0.51,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 140,
+       "neighborhood": "Byberry",
+       "district": "Upper Far Northeast",
+       "mean_temp": 99.1,
+       "hottest_10pct_temp": 109.8,
+       "vs_city_avg": -3.8,
+       "vegetation_ndvi": 0.6,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 141,
+       "neighborhood": "Eastwick",
+       "district": "Lower Southwest",
+       "mean_temp": 99.0,
+       "hottest_10pct_temp": 110.4,
+       "vs_city_avg": -3.8,
+       "vegetation_ndvi": 0.56,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 142,
+       "neighborhood": "Crestmont Farms",
+       "district": "Lower Far Northeast",
+       "mean_temp": 98.9,
+       "hottest_10pct_temp": 104.3,
+       "vs_city_avg": -3.9,
+       "vegetation_ndvi": 0.68,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 143,
+       "neighborhood": "Packer Park",
+       "district": "Lower South",
+       "mean_temp": 98.6,
+       "hottest_10pct_temp": 108.7,
+       "vs_city_avg": -4.2,
+       "vegetation_ndvi": 0.51,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 144,
+       "neighborhood": "East Falls",
+       "district": "Lower Northwest",
+       "mean_temp": 97.3,
+       "hottest_10pct_temp": 104.5,
+       "vs_city_avg": -5.6,
+       "vegetation_ndvi": 0.58,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 145,
+       "neighborhood": "Port Richmond",
+       "district": "River Wards",
+       "mean_temp": 96.3,
+       "hottest_10pct_temp": 106.9,
+       "vs_city_avg": -6.5,
+       "vegetation_ndvi": 0.48,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 146,
+       "neighborhood": "Wissahickon Hills",
+       "district": "Lower Northwest",
+       "mean_temp": 95.8,
+       "hottest_10pct_temp": 99.7,
+       "vs_city_avg": -7.1,
+       "vegetation_ndvi": 0.57,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 147,
+       "neighborhood": "Germany Hill",
+       "district": "Lower Northwest",
+       "mean_temp": 95.3,
+       "hottest_10pct_temp": 100.9,
+       "vs_city_avg": -7.5,
+       "vegetation_ndvi": 0.55,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 148,
+       "neighborhood": "Roxborough Park",
+       "district": "Lower Northwest",
+       "mean_temp": 95.2,
+       "hottest_10pct_temp": 101.5,
+       "vs_city_avg": -7.7,
+       "vegetation_ndvi": 0.57,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 149,
+       "neighborhood": "Mechanicsville",
+       "district": "Lower Far Northeast",
+       "mean_temp": 94.0,
+       "hottest_10pct_temp": 97.5,
+       "vs_city_avg": -8.8,
+       "vegetation_ndvi": 0.72,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 150,
+       "neighborhood": "Mount Airy, West",
+       "district": "Upper Northwest",
+       "mean_temp": 92.8,
+       "hottest_10pct_temp": 100.9,
+       "vs_city_avg": -10.0,
+       "vegetation_ndvi": 0.69,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 151,
+       "neighborhood": "East Park",
+       "district": "Lower North",
+       "mean_temp": 92.1,
+       "hottest_10pct_temp": 99.2,
+       "vs_city_avg": -10.7,
+       "vegetation_ndvi": 0.69,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 152,
+       "neighborhood": "Dearnley Park",
+       "district": "Lower Northwest",
+       "mean_temp": 91.6,
+       "hottest_10pct_temp": 100.0,
+       "vs_city_avg": -11.2,
+       "vegetation_ndvi": 0.68,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 153,
+       "neighborhood": "Upper Roxborough",
+       "district": "Lower Northwest",
+       "mean_temp": 90.3,
+       "hottest_10pct_temp": 101.3,
+       "vs_city_avg": -12.5,
+       "vegetation_ndvi": 0.71,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 154,
+       "neighborhood": "West Park",
+       "district": "West Park",
+       "mean_temp": 90.0,
+       "hottest_10pct_temp": 96.5,
+       "vs_city_avg": -12.8,
+       "vegetation_ndvi": 0.75,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 155,
+       "neighborhood": "Chestnut Hill",
+       "district": "Upper Northwest",
+       "mean_temp": 89.5,
+       "hottest_10pct_temp": 99.3,
+       "vs_city_avg": -13.3,
+       "vegetation_ndvi": 0.71,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 156,
+       "neighborhood": "Andorra",
+       "district": "Lower Northwest",
+       "mean_temp": 88.6,
+       "hottest_10pct_temp": 99.1,
+       "vs_city_avg": -14.2,
+       "vegetation_ndvi": 0.74,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 157,
+       "neighborhood": "Blue Bell Hill",
+       "district": "Upper Northwest",
+       "mean_temp": 87.2,
+       "hottest_10pct_temp": 95.1,
+       "vs_city_avg": -15.7,
+       "vegetation_ndvi": 0.79,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 158,
+       "neighborhood": "Pennypack Park",
+       "district": "Central Northeast",
+       "mean_temp": 87.1,
+       "hottest_10pct_temp": 93.0,
+       "vs_city_avg": -15.7,
+       "vegetation_ndvi": 0.84,
+       "clear_sky_coverage_pct": 100
+      },
+      {
+       "rank": 159,
+       "neighborhood": "Wissahickon Park",
+       "district": "Lower Northwest",
+       "mean_temp": 83.0,
+       "hottest_10pct_temp": 89.3,
+       "vs_city_avg": -19.9,
+       "vegetation_ndvi": 0.84,
+       "clear_sky_coverage_pct": 100
+      }
+     ],
+     "focus": [
+      "Dickinson Narrows",
+      "East Passyunk",
+      "Girard Estates",
+      "Grays Ferry",
+      "Greenwich",
+      "Lower Moyamensing",
+      "Navy Yard",
+      "Newbold",
+      "Packer Park",
+      "Passyunk Square",
+      "Pennsport",
+      "Point Breeze",
+      "Riverfront",
+      "Stadium District",
+      "West Passyunk",
+      "Whitman"
+     ],
+     "correlation_r": -0.89
+    }
+   ],
+   "grounding": [
+    {
+     "neighborhood": "West Passyunk",
+     "status": "verified",
+     "detail": ""
+    },
+    {
+     "neighborhood": "Whitman",
+     "status": "verified",
+     "detail": ""
+    },
+    {
+     "neighborhood": "Lower Moyamensing",
+     "status": "verified",
+     "detail": ""
+    },
+    {
+     "neighborhood": "Girard Estates",
+     "status": "verified",
+     "detail": ""
+    },
+    {
+     "neighborhood": "Newbold",
+     "status": "verified",
+     "detail": ""
+    },
+    {
+     "neighborhood": "Greenwich",
+     "status": "verified",
+     "detail": ""
+    },
+    {
+     "neighborhood": "Point Breeze",
+     "status": "verified",
+     "detail": ""
+    },
+    {
+     "neighborhood": "East Passyunk",
+     "status": "verified",
+     "detail": ""
+    },
+    {
+     "neighborhood": "Pennsport",
+     "status": "verified",
+     "detail": ""
+    },
+    {
+     "neighborhood": "Stadium District",
+     "status": "verified",
+     "detail": ""
+    }
+   ],
+   "raw_output": "{\n \"title\": \"South Philadelphia Extreme Heat Analysis\",\n \"summary\": \"Focusing on South Philadelphia, satellite data from summer 2026 shows that the entire planning district runs intensely hot, averaging 109.9°F across its neighborhoods—significantly above the citywide mean of 102.8°F. Neighborhoods like West Passyunk, Whitman, and Lower Moyamensing rank among the absolute hottest in Philadelphia due to dense rowhomes, minimal tree canopy, and pervasive dark asphalt surfaces.\",\n \"key_numbers\": [\n  {\n   \"label\": \"South Philadelphia district average surface temperature\",\n   \"value\": \"109.9°F\"\n  },\n  {\n   \"label\": \"West Passyunk (hottest in South Philly)\",\n   \"value\": \"112.4°F\"\n  },\n  {\n   \"label\": \"Citywide average surface temperature\",\n   \"value\": \"102.8°F\"\n  }\n ],\n \"ranked_areas\": [\n  {\n   \"neighborhood\": \"West Passyunk\",\n   \"mean_temp\": 112.4,\n   \"vs_city_avg\": 9.5,\n   \"note\": \"Hottest neighborhood in South Philly and citywide; very low vegetation (NDVI 0.14).\"\n  },\n  {\n   \"neighborhood\": \"Whitman\",\n   \"mean_temp\": 111.9,\n   \"vs_city_avg\": 9.1,\n   \"note\": \"Severe heat concentration with extensive paved surfaces.\"\n  },\n  {\n   \"neighborhood\": \"Lower Moyamensing\",\n   \"mean_temp\": 111.8,\n   \"vs_city_avg\": 9.0,\n   \"note\": \"Extremely low NDVI (0.11) and dense built environment.\"\n  },\n  {\n   \"neighborhood\": \"Girard Estates\",\n   \"mean_temp\": 111.4,\n   \"vs_city_avg\": 8.5,\n   \"note\": \"Dense residential footprint trapping heat.\"\n  },\n  {\n   \"neighborhood\": \"Newbold\",\n   \"mean_temp\": 111.2,\n   \"vs_city_avg\": 8.4,\n   \"note\": \"Rowhouse neighborhood with limited green space.\"\n  },\n  {\n   \"neighborhood\": \"Greenwich\",\n   \"mean_temp\": 110.7,\n   \"vs_city_avg\": 7.8,\n   \"note\": \"Heavy commercial and paved footprint.\"\n  },\n  {\n   \"neighborhood\": \"Point Breeze\",\n   \"mean_temp\": 110.6,\n   \"vs_city_avg\": 7.8,\n   \"note\": \"Historically underserved area with higher heat vulnerability [S1].\"\n  },\n  {\n   \"neighborhood\": \"East Passyunk\",\n   \"mean_temp\": 110.5,\n   \"vs_city_avg\": 7.7,\n   \"note\": \"Highly urbanized corridor with low canopy cover.\"\n  },\n  {\n   \"neighborhood\": \"Pennsport\",\n   \"mean_temp\": 109.0,\n   \"vs_city_avg\": 6.1,\n   \"note\": \"Riverward exposure with dense asphalt and limited shade.\"\n  },\n  {\n   \"neighborhood\": \"Stadium District\",\n   \"mean_temp\": 108.1,\n   \"vs_city_avg\": 5.2,\n   \"note\": \"Massive parking and stadium surfaces retaining heat.\"\n  }\n ],\n \"findings\": [\n  \"South Philadelphia is the hottest planning district in the city, with a mean surface temperature of 109.9°F.\",\n  \"West Passyunk leads the district at 112.4°F, which is 9.5°F above the citywide average.\",\n  \"Vegetation levels across South Philadelphia are uniformly low (NDVI values generally between 0.11 and 0.20), correlating directly with extreme surface heat.\"\n ],\n \"recommendations\": [\n  \"Expand urban forestry programs like TreePhilly to increase tree canopy coverage and provide relief through shade and evapotranspiration [S3].\",\n  \"Implement cool roofs and solar installations via initiatives like Solarize Philly to reduce dark asphalt heat absorption [S3].\"\n ],\n \"caveats\": [\n  \"Satellite measurements capture land surface temperature (roofs, pavement, tree tops) around 10:40 a.m. on clear days, which is distinct from air temperature or the heat index.\",\n  \"Surface temperatures vary depending on specific weather conditions and surface materials on each scene date.\"\n ],\n \"sources\": [\n  \"[S1] Extreme heat guide: resources (City of Philadelphia)\",\n  \"[S3] Extreme heat guide: resources (City of Philadelphia)\"\n ],\n \"data_used\": \"Landsat 8/9 scenes from 2026-06-05, 2026-06-13, 2026-07-23, 2026-07-31, 2026-08-08, and 2026-08-24\",\n \"change_from_previous\": \"Narrowed the analysis from citywide to South Philadelphia neighborhoods, highlighting the district's exceptional heat burden.\",\n \"follow_up_suggestions\": [\n  \"Compare South Philly's heat levels with North Philly\",\n  \"Show tree canopy and vegetation details for South Philly\",\n  \"How have temperatures in South Philly changed over time?\"\n ]\n}",
+   "seconds": 5.7,
+   "usage": {
+    "input_tokens": 22903,
+    "output_tokens": 1448,
+    "llm_calls": 3
+   },
+   "error": null,
+   "model": "gemini-3.5-flash-lite"
+  }
+ ]
+}
